@@ -1,0 +1,3022 @@
+<!doctype html>
+<html lang="en" class="scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Second Chance — Adopt, Collaborate, Complete</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&family=DM+Sans:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <script>
+      tailwind.config = {
+        theme: {
+          extend: {
+            colors: {
+              bg: "#0C0C0C",
+              surface: "#161616",
+              card: "#1C1C1C",
+              border: "#2A2A2A",
+              borderLight: "#363636",
+              fg: "#F0EBE3",
+              fgMuted: "#8A8580",
+              fgDim: "#5A5652",
+              accent: "#E8A023",
+              accentHover: "#F0B040",
+              accentDim: "rgba(232,160,35,0.12)",
+              teal: "#2DD4A8",
+              tealDim: "rgba(45,212,168,0.12)",
+              danger: "#EF4444",
+              dangerDim: "rgba(239,68,68,0.12)",
+              success: "#22C55E",
+              successDim: "rgba(34,197,94,0.12)",
+            },
+            fontFamily: {
+              display: ["Space Grotesk", "sans-serif"],
+              body: ["DM Sans", "sans-serif"],
+            },
+          },
+        },
+      };
+    </script>
+    <style>
+      :root {
+        --bg: #0c0c0c;
+        --surface: #161616;
+        --card: #1c1c1c;
+        --accent: #e8a023;
+        --teal: #2dd4a8;
+        --fg: #f0ebe3;
+        --fgMuted: #8a8580;
+        --border: #2a2a2a;
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        background: var(--bg);
+        color: var(--fg);
+        font-family: "DM Sans", sans-serif;
+        margin: 0;
+      }
+      ::-webkit-scrollbar {
+        width: 5px;
+      }
+      ::-webkit-scrollbar-track {
+        background: transparent;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: #333;
+        border-radius: 3px;
+      }
+      .gradient-mesh {
+        position: fixed;
+        inset: 0;
+        z-index: 0;
+        pointer-events: none;
+        background:
+          radial-gradient(
+            ellipse 600px 400px at 15% 20%,
+            rgba(232, 160, 35, 0.06) 0%,
+            transparent 70%
+          ),
+          radial-gradient(
+            ellipse 500px 500px at 85% 80%,
+            rgba(45, 212, 168, 0.04) 0%,
+            transparent 70%
+          );
+      }
+      .glass {
+        background: rgba(28, 28, 28, 0.7);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.05);
+      }
+      .glass-strong {
+        background: rgba(28, 28, 28, 0.88);
+        backdrop-filter: blur(24px);
+        -webkit-backdrop-filter: blur(24px);
+        border: 1px solid rgba(255, 255, 255, 0.06);
+      }
+      .glow-accent {
+        box-shadow:
+          0 0 30px rgba(232, 160, 35, 0.15),
+          0 0 60px rgba(232, 160, 35, 0.05);
+      }
+      .progress-bar {
+        transition: width 0.8s cubic-bezier(0.22, 1, 0.36, 1);
+      }
+      .fade-in {
+        animation: fadeIn 0.35s ease-out;
+      }
+      .slide-up {
+        animation: slideUp 0.45s ease-out;
+      }
+      .slide-in-right {
+        animation: slideInRight 0.35s ease-out;
+      }
+      @keyframes fadeIn {
+        from {
+          opacity: 0;
+        }
+        to {
+          opacity: 1;
+        }
+      }
+      @keyframes slideUp {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes slideInRight {
+        from {
+          opacity: 0;
+          transform: translateX(24px);
+        }
+        to {
+          opacity: 1;
+          transform: translateX(0);
+        }
+      }
+      .badge-icon {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 10px;
+        font-size: 14px;
+      }
+      .toast-container {
+        position: fixed;
+        top: 20px;
+        right: 20px;
+        z-index: 9999;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .toast {
+        padding: 12px 20px;
+        border-radius: 10px;
+        font-size: 14px;
+        font-weight: 500;
+        transform: translateX(120%);
+        transition: transform 0.3s;
+        max-width: 360px;
+      }
+      .toast.show {
+        transform: translateX(0);
+      }
+      .toast-success {
+        background: rgba(34, 197, 94, 0.15);
+        border: 1px solid rgba(34, 197, 94, 0.3);
+        color: #4ade80;
+      }
+      .toast-error {
+        background: rgba(239, 68, 68, 0.15);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #f87171;
+      }
+      .toast-info {
+        background: rgba(232, 160, 35, 0.15);
+        border: 1px solid rgba(232, 160, 35, 0.3);
+        color: #f0b040;
+      }
+      input,
+      textarea,
+      select {
+        background: #111 !important;
+        border: 1px solid #2a2a2a !important;
+        color: #f0ebe3 !important;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+      input:focus,
+      textarea:focus,
+      select:focus {
+        outline: none !important;
+        border-color: #e8a023 !important;
+        box-shadow: 0 0 0 3px rgba(232, 160, 35, 0.1) !important;
+      }
+      select option {
+        background: #111;
+        color: #f0ebe3;
+      }
+      .tab-active {
+        color: #e8a023;
+        border-color: #e8a023;
+      }
+      .tab-inactive {
+        color: #8a8580;
+        border-color: transparent;
+      }
+      .tab-inactive:hover {
+        color: #f0ebe3;
+      }
+      .btn-primary {
+        background: linear-gradient(135deg, #e8a023, #d4891a);
+        color: #0c0c0c;
+        font-weight: 600;
+        transition: all 0.2s;
+      }
+      .btn-primary:hover {
+        background: linear-gradient(135deg, #f0b040, #e8a023);
+        transform: translateY(-1px);
+        box-shadow: 0 4px 20px rgba(232, 160, 35, 0.3);
+      }
+      .btn-secondary {
+        background: #1c1c1c;
+        border: 1px solid #2a2a2a;
+        color: #f0ebe3;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .btn-secondary:hover {
+        background: #242424;
+        border-color: #363636;
+      }
+      .btn-danger {
+        background: rgba(239, 68, 68, 0.12);
+        border: 1px solid rgba(239, 68, 68, 0.3);
+        color: #f87171;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .btn-danger:hover {
+        background: rgba(239, 68, 68, 0.2);
+      }
+      .btn-teal {
+        background: rgba(45, 212, 168, 0.12);
+        border: 1px solid rgba(45, 212, 168, 0.3);
+        color: #2dd4a8;
+        font-weight: 500;
+        transition: all 0.2s;
+      }
+      .btn-teal:hover {
+        background: rgba(45, 212, 168, 0.2);
+      }
+      .card-base {
+        background: #1c1c1c;
+        border: 1px solid #2a2a2a;
+        border-radius: 14px;
+        transition: all 0.25s;
+      }
+      .card-base:hover {
+        border-color: #363636;
+        background: #222;
+      }
+      .stat-card {
+        background: linear-gradient(135deg, #1c1c1c, #1e1e1e);
+        border: 1px solid #2a2a2a;
+        border-radius: 14px;
+        padding: 20px 24px;
+      }
+      /* Full-screen messaging */
+      .msg-fullscreen {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        z-index: 40;
+        display: flex;
+        background: var(--bg);
+      }
+      .msg-sidebar {
+        width: 340px;
+        min-width: 280px;
+        border-right: 1px solid var(--border);
+        display: flex;
+        flex-direction: column;
+        background: var(--surface);
+        flex-shrink: 0;
+      }
+      .msg-main {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        min-width: 0;
+      }
+      .msg-item {
+        padding: 14px 16px;
+        border-bottom: 1px solid rgba(42, 42, 42, 0.5);
+        cursor: pointer;
+        transition: background 0.15s;
+      }
+      .msg-item:hover {
+        background: rgba(255, 255, 255, 0.02);
+      }
+      .msg-item.active {
+        background: rgba(232, 160, 35, 0.06);
+        border-left: 3px solid #e8a023;
+      }
+      .msg-bubble {
+        max-width: 65%;
+        padding: 10px 14px;
+        border-radius: 16px;
+        font-size: 14px;
+        line-height: 1.55;
+        word-wrap: break-word;
+        white-space: pre-wrap;
+      }
+      .msg-self {
+        background: #2a2210;
+        border: 1px solid rgba(232, 160, 35, 0.15);
+        border-bottom-right-radius: 4px;
+      }
+      .msg-other {
+        background: #1e1e1e;
+        border: 1px solid #2a2a2a;
+        border-bottom-left-radius: 4px;
+      }
+      .msg-input-bar {
+        border-top: 1px solid var(--border);
+        padding: 12px 16px;
+        display: flex;
+        gap: 10px;
+        align-items: flex-end;
+        background: var(--surface);
+      }
+      .msg-input-bar textarea {
+        flex: 1;
+        border-radius: 12px !important;
+        resize: none;
+        min-height: 42px;
+        max-height: 120px;
+        padding: 10px 14px !important;
+        line-height: 1.5;
+      }
+      @media (max-width: 768px) {
+        .msg-sidebar {
+          width: 100%;
+          border-right: none;
+        }
+        .msg-main {
+          display: none;
+          position: fixed;
+          inset: 0;
+          z-index: 45;
+          background: var(--bg);
+        }
+        .msg-main.mobile-open {
+          display: flex;
+        }
+        .msg-sidebar.mobile-hidden {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          transition-duration: 0.01ms !important;
+        }
+      }
+    </style>
+  </head>
+  <body class="min-h-screen font-body antialiased">
+    <div class="gradient-mesh"></div>
+    <div id="toast-container" class="toast-container"></div>
+    <div id="app"></div>
+
+    <script>
+      /* ===== DATABASE ===== */
+      const DB = {
+        _g(k) {
+          try {
+            return JSON.parse(localStorage.getItem("sc_" + k)) || null;
+          } catch {
+            return null;
+          }
+        },
+        _s(k, v) {
+          localStorage.setItem("sc_" + k, JSON.stringify(v));
+        },
+        _id() {
+          return (
+            Date.now().toString(36) + Math.random().toString(36).substr(2, 9)
+          );
+        },
+        getUsers() {
+          return this._g("users") || [];
+        },
+        setUsers(u) {
+          this._s("users", u);
+        },
+        getUser(id) {
+          return this.getUsers().find((u) => u.id === id);
+        },
+        getUserByEmail(e) {
+          return this.getUsers().find((u) => u.email === e);
+        },
+        getUserByUsername(n) {
+          return this.getUsers().find((u) => u.username === n);
+        },
+        addUser(u) {
+          const a = this.getUsers();
+          a.push(u);
+          this.setUsers(a);
+          return u;
+        },
+        updateUser(id, up) {
+          const a = this.getUsers();
+          const i = a.findIndex((u) => u.id === id);
+          if (i > -1) {
+            a[i] = { ...a[i], ...up };
+            this.setUsers(a);
+            return a[i];
+          }
+          return null;
+        },
+        getProjects() {
+          return this._g("projects") || [];
+        },
+        setProjects(p) {
+          this._s("projects", p);
+        },
+        getProject(id) {
+          return this.getProjects().find((p) => p.id === id);
+        },
+        addProject(p) {
+          const a = this.getProjects();
+          a.unshift(p);
+          this.setProjects(a);
+          return p;
+        },
+        updateProject(id, up) {
+          const a = this.getProjects();
+          const i = a.findIndex((p) => p.id === id);
+          if (i > -1) {
+            a[i] = { ...a[i], ...up };
+            this.setProjects(a);
+            return a[i];
+          }
+          return null;
+        },
+        deleteProject(id) {
+          this.setProjects(this.getProjects().filter((p) => p.id !== id));
+        },
+        getRequests() {
+          return this._g("requests") || [];
+        },
+        setRequests(r) {
+          this._s("requests", r);
+        },
+        addRequest(r) {
+          const a = this.getRequests();
+          a.push(r);
+          this.setRequests(a);
+          return r;
+        },
+        updateRequest(id, up) {
+          const a = this.getRequests();
+          const i = a.findIndex((r) => r.id === id);
+          if (i > -1) {
+            a[i] = { ...a[i], ...up };
+            this.setRequests(a);
+            return a[i];
+          }
+          return null;
+        },
+        getRequestsForProject(pid) {
+          return this.getRequests().filter((r) => r.projectId === pid);
+        },
+        getRequestsByUser(uid) {
+          return this.getRequests().filter((r) => r.userId === uid);
+        },
+        getContributions() {
+          return this._g("contributions") || [];
+        },
+        setContributions(c) {
+          this._s("contributions", c);
+        },
+        addContributions(cs) {
+          const a = this.getContributions();
+          a.push(...cs);
+          this.setContributions(a);
+        },
+        getContributionsForProject(pid) {
+          return this.getContributions().filter((c) => c.projectId === pid);
+        },
+        getConversations() {
+          return this._g("convos") || [];
+        },
+        setConversations(c) {
+          this._s("convos", c);
+        },
+        getConversation(id) {
+          return this.getConversations().find((c) => c.id === id);
+        },
+        findConvo(pid, u1, u2) {
+          return this.getConversations().find(
+            (c) =>
+              c.projectId === pid &&
+              c.participants.includes(u1) &&
+              c.participants.includes(u2),
+          );
+        },
+        createConvo(pid, parts) {
+          const c = {
+            id: this._id(),
+            projectId: pid,
+            participants: parts,
+            createdAt: Date.now(),
+          };
+          const a = this.getConversations();
+          a.push(c);
+          this.setConversations(a);
+          return c;
+        },
+        getConvosForUser(uid) {
+          return this.getConversations()
+            .filter((c) => c.participants.includes(uid))
+            .sort((a, b) => {
+              const la = this.lastMsg(a.id),
+                lb = this.lastMsg(b.id);
+              return (lb?.ts || a.createdAt) - (la?.ts || b.createdAt);
+            });
+        },
+        getMessages() {
+          return this._g("msgs") || [];
+        },
+        setMessages(m) {
+          this._s("msgs", m);
+        },
+        getMsgsForConvo(cid) {
+          return this.getMessages()
+            .filter((m) => m.conversationId === cid)
+            .sort((a, b) => a.ts - b.ts);
+        },
+        addMsg(m) {
+          const a = this.getMessages();
+          a.push(m);
+          this.setMessages(a);
+          return m;
+        },
+        lastMsg(cid) {
+          const a = this.getMessages().filter((m) => m.conversationId === cid);
+          return a.length ? a[a.length - 1] : null;
+        },
+        unreadCount(cid, uid) {
+          return this.getMessages().filter(
+            (m) =>
+              m.conversationId === cid &&
+              m.senderId !== uid &&
+              !m.readBy.includes(uid),
+          ).length;
+        },
+        totalUnread(uid) {
+          let t = 0;
+          this.getConvosForUser(uid).forEach((c) => {
+            t += this.unreadCount(c.id, uid);
+          });
+          return t;
+        },
+        markRead(cid, uid) {
+          const a = this.getMessages();
+          a.forEach((m) => {
+            if (
+              m.conversationId === cid &&
+              m.senderId !== uid &&
+              !m.readBy.includes(uid)
+            )
+              m.readBy.push(uid);
+          });
+          this.setMessages(a);
+        },
+        getCurrentUser() {
+          const id = this._g("session");
+          return id ? this.getUser(id) : null;
+        },
+        setSession(id) {
+          this._s("session", id);
+        },
+        clearSession() {
+          localStorage.removeItem("sc_session");
+        },
+        getNotifications() {
+          return this._g("notifs") || [];
+        },
+        setNotifications(n) {
+          this._s("notifs", n);
+        },
+        addNotification(n) {
+          const a = this.getNotifications();
+          a.unshift(n);
+          this.setNotifications(a);
+        },
+        getNotifsForUser(uid) {
+          return this.getNotifications().filter((n) => n.userId === uid);
+        },
+        markNotifRead(id) {
+          const a = this.getNotifications();
+          const i = a.findIndex((n) => n.id === id);
+          if (i > -1) {
+            a[i].read = true;
+            this.setNotifications(a);
+          }
+        },
+        markAllNotifsRead(uid) {
+          const a = this.getNotifications();
+          a.forEach((n) => {
+            if (n.userId === uid) n.read = true;
+          });
+          this.setNotifications(a);
+        },
+      };
+
+      /* ===== SEED ===== */
+      function seedData() {
+        if (DB._g("seeded_v3")) return;
+        const users = [
+          {
+            id: "u1",
+            username: "nova_dev",
+            email: "nova@sc.io",
+            password: "pass123",
+            bio: "Full-stack dev who starts too many things. Looking for finishers.",
+            skills: ["React", "Node.js", "TypeScript", "PostgreSQL"],
+            reputation: 245,
+            badges: ["starter", "finisher", "top_contributor"],
+            avatar: "https://picsum.photos/seed/nova/200/200.jpg",
+            createdAt: Date.now() - 864e5 * 30,
+          },
+          {
+            id: "u2",
+            username: "pixel_craft",
+            email: "pixel@sc.io",
+            password: "pass123",
+            bio: "UI/UX designer turned developer. Half-done apps are my specialty.",
+            skills: ["Figma", "CSS", "React", "Animation"],
+            reputation: 180,
+            badges: ["starter", "collaborator"],
+            avatar: "https://picsum.photos/seed/pixel/200/200.jpg",
+            createdAt: Date.now() - 864e5 * 25,
+          },
+          {
+            id: "u3",
+            username: "rust_ninja",
+            email: "rust@sc.io",
+            password: "pass123",
+            bio: "Systems programmer. Love performance, hate abandoned projects.",
+            skills: ["Rust", "C++", "WebAssembly", "Python"],
+            reputation: 320,
+            badges: ["finisher", "top_contributor", "rescuer"],
+            avatar: "https://picsum.photos/seed/rust/200/200.jpg",
+            createdAt: Date.now() - 864e5 * 20,
+          },
+          {
+            id: "u4",
+            username: "data_witch",
+            email: "data@sc.io",
+            password: "pass123",
+            bio: "Data scientist exploring ML side projects. Need help with frontends.",
+            skills: ["Python", "TensorFlow", "Pandas", "FastAPI"],
+            reputation: 150,
+            badges: ["starter"],
+            avatar: "https://picsum.photos/seed/dataw/200/200.jpg",
+            createdAt: Date.now() - 864e5 * 15,
+          },
+          {
+            id: "u5",
+            username: "cloud_arch",
+            email: "cloud@sc.io",
+            password: "pass123",
+            bio: "DevOps engineer. I can deploy anything, just can't design it.",
+            skills: ["AWS", "Docker", "Kubernetes", "Terraform"],
+            reputation: 200,
+            badges: ["finisher", "collaborator"],
+            avatar: "https://picsum.photos/seed/cloud/200/200.jpg",
+            createdAt: Date.now() - 864e5 * 10,
+          },
+        ];
+        DB.setUsers(users);
+        const projects = [
+          {
+            id: "p1",
+            title: "Chronicle — Journaling App",
+            description:
+              "A beautiful journaling app with markdown support, mood tracking, and daily prompts. Built the core editor and mood tracker but never finished the analytics dashboard or export features. The UI is polished but needs someone to add data visualization and PDF export.",
+            category: "Web App",
+            progress: 45,
+            neededSkills: ["D3.js", "React", "Node.js"],
+            files: ["GitHub repo linked"],
+            links: ["https://github.com/example/chronicle"],
+            creatorId: "u1",
+            contributors: ["u2"],
+            status: "open",
+            tags: ["journal", "markdown", "mood"],
+            createdAt: Date.now() - 864e5 * 14,
+            updatedAt: Date.now() - 864e5 * 2,
+          },
+          {
+            id: "p2",
+            title: "PixelForge — Sprite Editor",
+            description:
+              "Browser-based pixel art editor with layers, animation timeline, and palette management. Core drawing engine works great. Missing: onion skinning, tilemap export, and collaborative editing via WebRTC.",
+            category: "Web App",
+            progress: 60,
+            neededSkills: ["Canvas API", "WebRTC", "TypeScript"],
+            files: ["Source code included"],
+            links: [],
+            creatorId: "u2",
+            contributors: [],
+            status: "open",
+            tags: ["pixel-art", "editor", "canvas"],
+            createdAt: Date.now() - 864e5 * 10,
+            updatedAt: Date.now() - 864e5 * 5,
+          },
+          {
+            id: "p3",
+            title: "NeuralChat — Local AI Assistant",
+            description:
+              "Runs a small language model entirely in the browser using WebLLM. Got inference working but the UI is bare bones. Need help building a proper chat interface, conversation history, and prompt templates.",
+            category: "ML/AI",
+            progress: 35,
+            neededSkills: ["React", "WebLLM", "UX Design"],
+            files: ["Model configs", "Inference engine"],
+            links: [],
+            creatorId: "u4",
+            contributors: ["u1"],
+            status: "open",
+            tags: ["AI", "LLM", "browser"],
+            createdAt: Date.now() - 864e5 * 7,
+            updatedAt: Date.now() - 864e5 * 1,
+          },
+          {
+            id: "p4",
+            title: "Rogue Depths — Roguelike Game",
+            description:
+              "Turn-based roguelike with procedural dungeon generation. Combat system and basic items work. Need: enemy AI variations, boss encounters, sound effects, and a proper tutorial.",
+            category: "Game",
+            progress: 50,
+            neededSkills: ["Game Design", "JavaScript", "Audio"],
+            files: ["Game engine", "Sprite assets"],
+            links: [],
+            creatorId: "u1",
+            contributors: ["u3"],
+            status: "open",
+            tags: ["roguelike", "procedural", "turn-based"],
+            createdAt: Date.now() - 864e5 * 20,
+            updatedAt: Date.now() - 864e5 * 3,
+          },
+          {
+            id: "p5",
+            title: "PipelineCI — Build Dashboard",
+            description:
+              "A self-hosted CI/CD dashboard that aggregates results from GitHub Actions, GitLab CI, and Jenkins. Backend API complete. Frontend is just a wireframe.",
+            category: "DevTools",
+            progress: 40,
+            neededSkills: ["React", "Chart.js", "REST APIs"],
+            files: ["API server", "Database schema"],
+            links: [],
+            creatorId: "u5",
+            contributors: [],
+            status: "open",
+            tags: ["CI/CD", "dashboard", "devops"],
+            createdAt: Date.now() - 864e5 * 5,
+            updatedAt: Date.now() - 864e5 * 1,
+          },
+          {
+            id: "p6",
+            title: "WaveForm — Music Visualizer",
+            description:
+              "Real-time audio visualizer using Web Audio API and WebGL shaders. Basic frequency bars and waveform work. Want to add: particle systems reactive to beats and microphone input.",
+            category: "Web App",
+            progress: 30,
+            neededSkills: ["WebGL", "GLSL Shaders", "Web Audio"],
+            files: ["Shader code", "Audio processor"],
+            links: [],
+            creatorId: "u2",
+            contributors: ["u5"],
+            status: "open",
+            tags: ["music", "visualizer", "webgl"],
+            createdAt: Date.now() - 864e5 * 12,
+            updatedAt: Date.now() - 864e5 * 4,
+          },
+          {
+            id: "p7",
+            title: "TinyORM — Lightweight ORM",
+            description:
+              "A minimal ORM for Rust with zero dependencies beyond the database driver. SELECT, INSERT, UPDATE work. Missing: JOIN support, migrations, and connection pooling.",
+            category: "Library",
+            progress: 55,
+            neededSkills: ["Rust", "SQL", "Macros"],
+            files: ["Crate source"],
+            links: [],
+            creatorId: "u3",
+            contributors: [],
+            status: "open",
+            tags: ["rust", "orm", "database"],
+            createdAt: Date.now() - 864e5 * 18,
+            updatedAt: Date.now() - 864e5 * 6,
+          },
+          {
+            id: "p8",
+            title: "GeoTrace — GPS Trail Mapper",
+            description:
+              "Mobile-friendly PWA that records GPS tracks and displays them on an interactive map. Recording works offline. Elevation profiles and GPX export are done.",
+            category: "Mobile",
+            progress: 100,
+            neededSkills: ["Mapbox GL", "PWA", "Service Workers"],
+            files: ["PWA shell", "Recording module"],
+            links: [],
+            creatorId: "u1",
+            contributors: ["u4", "u5"],
+            status: "completed",
+            tags: ["gps", "mapping", "outdoors"],
+            createdAt: Date.now() - 864e5 * 25,
+            updatedAt: Date.now() - 864e5 * 1,
+          },
+        ];
+        DB.setProjects(projects);
+        DB.setRequests([
+          {
+            id: "r1",
+            projectId: "p1",
+            userId: "u3",
+            message:
+              "I'd love to help with the analytics dashboard. I have experience with D3.js.",
+            status: "accepted",
+            createdAt: Date.now() - 864e5 * 8,
+          },
+          {
+            id: "r2",
+            projectId: "p3",
+            userId: "u2",
+            message:
+              "Can I help redesign the chat interface? I'm a UI designer.",
+            status: "pending",
+            createdAt: Date.now() - 864e5 * 2,
+          },
+          {
+            id: "r3",
+            projectId: "p5",
+            userId: "u1",
+            message: "I can build the React dashboard with Chart.js.",
+            status: "pending",
+            createdAt: Date.now() - 864e5 * 1,
+          },
+          {
+            id: "r4",
+            projectId: "p4",
+            userId: "u4",
+            message: "I could help with enemy AI if you need a hand.",
+            status: "rejected",
+            createdAt: Date.now() - 864e5 * 12,
+          },
+        ]);
+        DB.setContributions([
+          {
+            id: "c1",
+            projectId: "p1",
+            userId: "u2",
+            action: "Redesigned mood tracker UI",
+            ts: Date.now() - 864e5 * 10,
+          },
+          {
+            id: "c2",
+            projectId: "p1",
+            userId: "u1",
+            action: "Implemented markdown editor core",
+            ts: Date.now() - 864e5 * 14,
+          },
+          {
+            id: "c3",
+            projectId: "p3",
+            userId: "u1",
+            action: "Set up WebLLM inference pipeline",
+            ts: Date.now() - 864e5 * 7,
+          },
+          {
+            id: "c4",
+            projectId: "p4",
+            userId: "u3",
+            action: "Built procedural dungeon generator",
+            ts: Date.now() - 864e5 * 18,
+          },
+          {
+            id: "c5",
+            projectId: "p4",
+            userId: "u1",
+            action: "Created combat system and item framework",
+            ts: Date.now() - 864e5 * 20,
+          },
+          {
+            id: "c6",
+            projectId: "p6",
+            userId: "u5",
+            action: "Added microphone input support",
+            ts: Date.now() - 864e5 * 8,
+          },
+          {
+            id: "c7",
+            projectId: "p8",
+            userId: "u4",
+            action: "Implemented elevation profile charts",
+            ts: Date.now() - 864e5 * 3,
+          },
+          {
+            id: "c8",
+            projectId: "p8",
+            userId: "u5",
+            action: "Added GPX/KML export functionality",
+            ts: Date.now() - 864e5 * 2,
+          },
+        ]);
+        DB.setNotifications([
+          {
+            id: "n1",
+            userId: "u2",
+            type: "request_accepted",
+            message: 'Your request to join "Chronicle" was accepted!',
+            projectId: "p1",
+            read: false,
+            createdAt: Date.now() - 864e5 * 7,
+          },
+          {
+            id: "n2",
+            userId: "u1",
+            type: "new_request",
+            message: 'rust_ninja wants to join "Chronicle"',
+            projectId: "p1",
+            read: true,
+            createdAt: Date.now() - 864e5 * 8,
+          },
+          {
+            id: "n3",
+            userId: "u5",
+            type: "new_request",
+            message: 'nova_dev wants to join "PipelineCI"',
+            projectId: "p5",
+            read: false,
+            createdAt: Date.now() - 864e5 * 1,
+          },
+          {
+            id: "n4",
+            userId: "u4",
+            type: "request_rejected",
+            message: 'Your request to join "Rogue Depths" was declined.',
+            projectId: "p4",
+            read: false,
+            createdAt: Date.now() - 864e5 * 12,
+          },
+        ]);
+        // Seed conversations
+        const c1 = DB._id(),
+          c2 = DB._id(),
+          c3 = DB._id();
+        DB.setConversations([
+          {
+            id: c1,
+            projectId: "p1",
+            participants: ["u1", "u2"],
+            createdAt: Date.now() - 864e5 * 9,
+          },
+          {
+            id: c2,
+            projectId: "p4",
+            participants: ["u1", "u3"],
+            createdAt: Date.now() - 864e5 * 17,
+          },
+          {
+            id: c3,
+            projectId: "p6",
+            participants: ["u2", "u5"],
+            createdAt: Date.now() - 864e5 * 9,
+          },
+        ]);
+        DB.setMessages([
+          {
+            id: DB._id(),
+            conversationId: c1,
+            senderId: "u1",
+            content:
+              "Hey! Thanks for joining Chronicle. The mood tracker redesign looks amazing.",
+            ts: Date.now() - 864e5 * 9 + 36e5,
+            readBy: ["u1"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c1,
+            senderId: "u2",
+            content:
+              "Thanks! I was thinking we should work on the analytics dashboard next. Do you have any preference for the charting library?",
+            ts: Date.now() - 864e5 * 9 + 72e5,
+            readBy: ["u2"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c1,
+            senderId: "u1",
+            content:
+              "I was looking at D3.js \u2014 it's powerful but steep learning curve. Recharts might be faster to ship with.",
+            ts: Date.now() - 864e5 * 8,
+            readBy: ["u1"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c1,
+            senderId: "u2",
+            content:
+              "Let's go with Recharts for the MVP. We can always swap later. I'll start on the weekly mood trend chart.",
+            ts: Date.now() - 864e5 * 7 + 18e5,
+            readBy: ["u2"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c1,
+            senderId: "u1",
+            content:
+              "Perfect. I'll handle the data aggregation endpoint on the backend. Should have it ready by tomorrow.",
+            ts: Date.now() - 864e5 * 7 + 36e5,
+            readBy: ["u2"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c2,
+            senderId: "u3",
+            content:
+              "The dungeon generator is mostly done. I'm thinking about adding biomes \u2014 forest, cave, castle. Thoughts?",
+            ts: Date.now() - 864e5 * 16,
+            readBy: ["u3"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c2,
+            senderId: "u1",
+            content:
+              "Biomes would be incredible! Maybe each biome affects enemy types and loot tables too?",
+            ts: Date.now() - 864e5 * 15,
+            readBy: ["u1"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c2,
+            senderId: "u3",
+            content:
+              "Exactly what I was thinking. Castle biomes could have armored enemies, caves could have poison types. I'll draft the biome config schema.",
+            ts: Date.now() - 864e5 * 14,
+            readBy: ["u1"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c3,
+            senderId: "u5",
+            content:
+              "Got the mic input working! It picks up audio from the default device. Need to test on mobile.",
+            ts: Date.now() - 864e5 * 8,
+            readBy: ["u5"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c3,
+            senderId: "u2",
+            content:
+              "Nice! On mobile it needs user gesture to start. I can handle that UX flow \u2014 a big tap to start listening button.",
+            ts: Date.now() - 864e5 * 7,
+            readBy: ["u2"],
+          },
+          {
+            id: DB._id(),
+            conversationId: c3,
+            senderId: "u5",
+            content:
+              "That works. Also, the shaders are dropping frames on low-end devices. Might need to add a quality toggle.",
+            ts: Date.now() - 864e5 * 5,
+            readBy: ["u2"],
+          },
+        ]);
+        DB._s("seeded_v3", true);
+      }
+
+      /* ===== TOAST ===== */
+      function showToast(msg, type = "info") {
+        const c = document.getElementById("toast-container"),
+          t = document.createElement("div");
+        t.className = "toast toast-" + type;
+        t.innerHTML =
+          '<i class="fas fa-' +
+          (type === "success"
+            ? "check-circle"
+            : type === "error"
+              ? "exclamation-circle"
+              : "info-circle") +
+          ' mr-2"></i>' +
+          esc(msg);
+        c.appendChild(t);
+        requestAnimationFrame(() => t.classList.add("show"));
+        setTimeout(() => {
+          t.classList.remove("show");
+          setTimeout(() => t.remove(), 300);
+        }, 3500);
+      }
+
+      /* ===== UTILITIES ===== */
+      function esc(s) {
+        if (!s) return "";
+        const d = document.createElement("div");
+        d.textContent = s;
+        return d.innerHTML;
+      }
+      function timeAgo(ts) {
+        const d = Date.now() - ts,
+          m = Math.floor(d / 6e4);
+        if (m < 1) return "just now";
+        if (m < 60) return m + "m ago";
+        const h = Math.floor(m / 60);
+        if (h < 24) return h + "h ago";
+        const dy = Math.floor(h / 24);
+        if (dy < 30) return dy + "d ago";
+        return Math.floor(dy / 30) + "mo ago";
+      }
+      function timeShort(ts) {
+        return new Date(ts).toLocaleTimeString([], {
+          hour: "2-digit",
+          minute: "2-digit",
+        });
+      }
+      function progressColor(p) {
+        return p >= 80
+          ? "#22C55E"
+          : p >= 50
+            ? "#E8A023"
+            : p >= 25
+              ? "#F59E0B"
+              : "#EF4444";
+      }
+      function progressLabel(p) {
+        return p >= 80
+          ? "Almost There"
+          : p >= 50
+            ? "Halfway"
+            : p >= 25
+              ? "Early Stage"
+              : "Just Started";
+      }
+      function catIcon(c) {
+        return (
+          {
+            ["Web App"]: "fa-globe",
+            ["Mobile"]: "fa-mobile-screen",
+            ["Game"]: "fa-gamepad",
+            ["API"]: "fa-plug",
+            ["Library"]: "fa-book",
+            ["ML/AI"]: "fa-brain",
+            ["DevTools"]: "fa-wrench",
+            ["Design"]: "fa-palette",
+          }[c] || "fa-folder"
+        );
+      }
+      function badgeInfo(b) {
+        return (
+          {
+            starter: {
+              l: "Starter",
+              i: "fa-rocket",
+              c: "#E8A023",
+              bg: "rgba(232,160,35,.15)",
+            },
+            finisher: {
+              l: "Finisher",
+              i: "fa-flag-checkered",
+              c: "#22C55E",
+              bg: "rgba(34,197,94,.15)",
+            },
+            top_contributor: {
+              l: "Top Contributor",
+              i: "fa-star",
+              c: "#F59E0B",
+              bg: "rgba(245,158,11,.15)",
+            },
+            collaborator: {
+              l: "Collaborator",
+              i: "fa-handshake",
+              c: "#2DD4A8",
+              bg: "rgba(45,212,168,.15)",
+            },
+            rescuer: {
+              l: "Rescuer",
+              i: "fa-life-ring",
+              c: "#38BDF8",
+              bg: "rgba(56,189,248,.15)",
+            },
+          }[b] || {
+            l: b,
+            i: "fa-question",
+            c: "#666",
+            bg: "rgba(100,100,100,.15)",
+          }
+        );
+      }
+      function avUrl(u, s = 80) {
+        return u && u.avatar
+          ? u.avatar
+          : "https://picsum.photos/seed/" +
+              (u ? u.id : "anon") +
+              "/" +
+              s +
+              "/" +
+              s +
+              ".jpg";
+      }
+
+      /* ===== ROUTER ===== */
+      const R = {
+        cur: "",
+        p: {},
+        nav(p) {
+          window.location.hash = p;
+        },
+        resolve() {
+          const h = window.location.hash.slice(1) || "/";
+          this.cur = h;
+          this.p = {};
+          let m;
+          m = h.match(/^\/project\/([^/]+)$/);
+          if (m) {
+            this.cur = "/project/:id";
+            this.p.id = m[1];
+            return;
+          }
+          m = h.match(/^\/profile\/([^/]+)$/);
+          if (m) {
+            this.cur = "/profile/:id";
+            this.p.id = m[1];
+            return;
+          }
+          m = h.match(/^\/edit\/([^/]+)$/);
+          if (m) {
+            this.cur = "/edit/:id";
+            this.p.id = m[1];
+            return;
+          }
+          m = h.match(/^\/messages\/([^/]+)$/);
+          if (m) {
+            this.cur = "/messages/:id";
+            this.p.id = m[1];
+            return;
+          }
+          m = h.match(/^\/message\/([^/]+)\/([^/]+)$/);
+          if (m) {
+            this.cur = "/message/:pid/:uid";
+            this.p.pid = m[1];
+            this.p.uid = m[2];
+            return;
+          }
+        },
+      };
+      let CU = null;
+      function refreshUser() {
+        CU = DB.getCurrentUser();
+      }
+      function render(v) {
+        document.getElementById("app").innerHTML =
+          typeof v === "string" ? v : "";
+      }
+
+      /* ===== NAVBAR ===== */
+      function nav() {
+        const notifs = CU ? DB.getNotifsForUser(CU.id) : [],
+          un = notifs.filter((n) => !n.read).length,
+          um = CU ? DB.totalUnread(CU.id) : 0;
+        return (
+          '<nav class="fixed top-0 left-0 right-0 z-50 glass-strong"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center justify-between h-16"><div class="flex items-center gap-3 cursor-pointer" onclick="R.nav(\'/\')"><div class="w-8 h-8 rounded-lg bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center"><i class="fas fa-recycle text-bg text-sm"></i></div><span class="font-display font-bold text-lg text-fg">Second<span class="text-accent">Chance</span></span></div><div class="hidden md:flex items-center gap-1"><a href="#/" class="px-3 py-2 rounded-lg text-sm font-medium text-fgMuted hover:text-fg hover:bg-white/5">Explore</a><a href="#/leaderboard" class="px-3 py-2 rounded-lg text-sm font-medium text-fgMuted hover:text-fg hover:bg-white/5">Leaderboard</a>' +
+          (CU
+            ? '<a href="#/create" class="px-3 py-2 rounded-lg text-sm font-medium text-fgMuted hover:text-fg hover:bg-white/5">Create</a>'
+            : "") +
+          '</div><div class="flex items-center gap-2">' +
+          (CU
+            ? '<button onclick="toggleNotifs()" class="relative p-2 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5" aria-label="Notifications"><i class="fas fa-bell text-sm"></i>' +
+              (un > 0
+                ? '<span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-danger rounded-full text-[10px] font-bold flex items-center justify-center text-white">' +
+                  un +
+                  "</span>"
+                : "") +
+              '</button><a href="#/messages" class="relative p-2 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5" aria-label="Messages"><i class="fas fa-comment-dots text-sm"></i>' +
+              (um > 0
+                ? '<span class="absolute -top-0.5 -right-0.5 w-4 h-4 bg-accent rounded-full text-[10px] font-bold flex items-center justify-center text-bg">' +
+                  um +
+                  "</span>"
+                : "") +
+              '</a><a href="#/profile/' +
+              CU.id +
+              '" class="flex items-center gap-2 p-1.5 rounded-lg hover:bg-white/5 ml-1"><img src="' +
+              avUrl(CU, 64) +
+              '" class="w-7 h-7 rounded-lg object-cover" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+              CU.id +
+              '/64/64.jpg\'"><span class="hidden sm:inline text-sm font-medium text-fg">' +
+              esc(CU.username) +
+              '</span></a><button onclick="logout()" class="p-2 rounded-lg text-fgMuted hover:text-danger hover:bg-dangerDim" aria-label="Logout"><i class="fas fa-sign-out-alt text-sm"></i></button>'
+            : '<a href="#/login" class="px-4 py-2 rounded-lg text-sm font-medium text-fgMuted hover:text-fg hover:bg-white/5">Log in</a><a href="#/register" class="btn-primary px-4 py-2 rounded-lg text-sm">Sign up</a>') +
+          '<button onclick="document.getElementById(\'mob-side\').classList.toggle(\'hidden\')" class="md:hidden p-2 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5"><i class="fas fa-bars"></i></button></div></div></div></nav><div id="mob-side" class="fixed inset-0 z-40 hidden"><div class="absolute inset-0 bg-black/60" onclick="this.parentElement.classList.add(\'hidden\')"></div><div class="absolute right-0 top-0 bottom-0 w-64 bg-surface border-l border-border p-6 slide-in-right"><div class="flex flex-col gap-2 mt-16"><a href="#/" onclick="this.closest(\'#mob-side\').classList.add(\'hidden\')" class="px-4 py-3 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5 font-medium"><i class="fas fa-compass mr-3 w-5 text-center"></i>Explore</a><a href="#/leaderboard" onclick="this.closest(\'#mob-side\').classList.add(\'hidden\')" class="px-4 py-3 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5 font-medium"><i class="fas fa-trophy mr-3 w-5 text-center"></i>Leaderboard</a>' +
+          (CU
+            ? '<a href="#/create" onclick="this.closest(\'#mob-side\').classList.add(\'hidden\')" class="px-4 py-3 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5 font-medium"><i class="fas fa-plus mr-3 w-5 text-center"></i>Create</a><a href="#/messages" onclick="this.closest(\'#mob-side\').classList.add(\'hidden\')" class="px-4 py-3 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5 font-medium"><i class="fas fa-comment-dots mr-3 w-5 text-center"></i>Messages</a><a href="#/my-projects" onclick="this.closest(\'#mob-side\').classList.add(\'hidden\')" class="px-4 py-3 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5 font-medium"><i class="fas fa-folder mr-3 w-5 text-center"></i>My Projects</a>'
+            : "") +
+          '</div></div></div><div id="notif-panel" class="fixed top-16 right-4 z-50 w-80 max-h-96 overflow-y-auto rounded-xl glass-strong hidden slide-up"></div>'
+        );
+      }
+      function toggleNotifs() {
+        const p = document.getElementById("notif-panel");
+        if (!p.classList.contains("hidden")) {
+          p.classList.add("hidden");
+          return;
+        }
+        const ns = DB.getNotifsForUser(CU.id);
+        p.innerHTML =
+          ns.length === 0
+            ? '<div class="p-6 text-center text-fgMuted text-sm">No notifications</div>'
+            : '<div class="p-3 border-b border-border flex items-center justify-between"><span class="text-sm font-semibold text-fg">Notifications</span><button onclick="DB.markAllNotifsRead(CU.id);refreshUser();renderApp()" class="text-xs text-accent hover:text-accentHover">Mark all read</button></div>' +
+              ns
+                .slice(0, 10)
+                .map(
+                  (n) =>
+                    '<div class="px-4 py-3 border-b border-border/50 hover:bg-white/3 cursor-pointer ' +
+                    (n.read ? "opacity-60" : "") +
+                    '" onclick="DB.markNotifRead(\'' +
+                    n.id +
+                    "');document.getElementById('notif-panel').classList.add('hidden');" +
+                    (n.projectId
+                      ? "R.nav('/project/" + n.projectId + "')"
+                      : "") +
+                    ';renderApp()"><div class="flex items-start gap-2"><i class="fas fa-' +
+                    (n.type === "request_accepted"
+                      ? "check-circle text-success"
+                      : n.type === "request_rejected"
+                        ? "times-circle text-danger"
+                        : "bell text-accent") +
+                    ' text-xs mt-1"></i><div><p class="text-sm text-fg leading-snug">' +
+                    esc(n.message) +
+                    '</p><p class="text-xs text-fgDim mt-1">' +
+                    timeAgo(n.createdAt) +
+                    "</p></div></div></div>",
+                )
+                .join("");
+        p.classList.remove("hidden");
+        setTimeout(() => {
+          document.addEventListener("click", function cl(e) {
+            if (
+              !p.contains(e.target) &&
+              !e.target.closest('[onclick*="toggleNotifs"]')
+            ) {
+              p.classList.add("hidden");
+              document.removeEventListener("click", cl);
+            }
+          });
+        }, 10);
+      }
+
+      /* ===== PROJECT CARD ===== */
+      function pCard(p, i = 0) {
+        const cr = DB.getUser(p.creatorId);
+        return (
+          '<a href="#/project/' +
+          p.id +
+          '" class="card-base p-5 flex flex-col gap-4 group slide-up" style="animation-delay:' +
+          i * 0.05 +
+          's"><div class="flex items-start justify-between"><div class="w-10 h-10 rounded-xl bg-accentDim flex items-center justify-center flex-shrink-0"><i class="fas ' +
+          catIcon(p.category) +
+          ' text-accent text-sm"></i></div><span class="text-xs font-medium px-2.5 py-1 rounded-full ' +
+          (p.status === "completed"
+            ? "bg-successDim text-success"
+            : p.status === "in-progress"
+              ? "bg-accentDim text-accent"
+              : "bg-tealDim text-teal") +
+          '">' +
+          (p.status === "completed"
+            ? "Completed"
+            : p.status === "in-progress"
+              ? "In Progress"
+              : "Open") +
+          '</span></div><div><h3 class="font-display font-semibold text-fg group-hover:text-accent transition-colors leading-snug">' +
+          esc(p.title) +
+          '</h3><p class="text-fgMuted text-sm mt-2 line-clamp-2 leading-relaxed">' +
+          esc(p.description).substring(0, 120) +
+          '...</p></div><div class="flex flex-wrap gap-1.5">' +
+          p.neededSkills
+            .slice(0, 3)
+            .map(
+              (s) =>
+                '<span class="text-xs px-2 py-0.5 rounded-md bg-white/5 text-fgMuted">' +
+                esc(s) +
+                "</span>",
+            )
+            .join("") +
+          (p.neededSkills.length > 3
+            ? '<span class="text-xs px-2 py-0.5 rounded-md bg-white/5 text-fgDim">+' +
+              (p.neededSkills.length - 3) +
+              "</span>"
+            : "") +
+          '</div><div><div class="flex items-center justify-between text-xs mb-1.5"><span class="text-fgMuted">' +
+          progressLabel(p.progress) +
+          '</span><span class="font-semibold" style="color:' +
+          progressColor(p.progress) +
+          '">' +
+          p.progress +
+          '%</span></div><div class="w-full h-1.5 bg-white/5 rounded-full overflow-hidden"><div class="progress-bar h-full rounded-full" style="width:' +
+          p.progress +
+          "%;background:" +
+          progressColor(p.progress) +
+          '"></div></div></div><div class="flex items-center justify-between pt-1 border-t border-border/50"><div class="flex items-center gap-2"><img src="' +
+          avUrl(cr, 48) +
+          '" class="w-5 h-5 rounded-md object-cover" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+          (cr ? cr.id : "x") +
+          '/48/48.jpg\'"><span class="text-xs text-fgMuted">' +
+          esc(cr ? cr.username : "?") +
+          '</span></div><div class="flex items-center gap-3 text-xs text-fgDim"><span><i class="fas fa-users mr-1"></i>' +
+          p.contributors.length +
+          "</span><span>" +
+          timeAgo(p.createdAt) +
+          "</span></div></div></a>"
+        );
+      }
+
+      /* ===== LANDING ===== */
+      function pgLanding() {
+        const fp = DB.getProjects()
+            .filter((p) => p.status === "open")
+            .slice(0, 3),
+          tu = DB.getUsers()
+            .sort((a, b) => b.reputation - a.reputation)
+            .slice(0, 5);
+        return (
+          nav() +
+          '<main class="relative z-10 pt-16"><section class="relative overflow-hidden"><div class="absolute inset-0 pointer-events-none"><div class="absolute top-20 left-1/4 w-72 h-72 bg-accent/5 rounded-full blur-3xl"></div><div class="absolute bottom-10 right-1/4 w-96 h-96 bg-teal/3 rounded-full blur-3xl"></div></div><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 sm:py-32 text-center relative"><div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-accentDim border border-accent/20 text-accent text-sm font-medium mb-8 fade-in"><i class="fas fa-sparkles text-xs"></i> Give your projects a second life</div><h1 class="font-display text-4xl sm:text-6xl lg:text-7xl font-bold text-fg leading-[1.1] mb-6 slide-up">Every abandoned project<br>deserves a <span class="text-transparent bg-clip-text bg-gradient-to-r from-accent to-yellow-400">second chance</span></h1><p class="text-fgMuted text-lg sm:text-xl max-w-2xl mx-auto mb-10 fade-in" style="animation-delay:.2s">Upload your unfinished work. Let others adopt, collaborate, and bring it to completion.</p><div class="flex flex-col sm:flex-row gap-4 justify-center fade-in" style="animation-delay:.3s"><a href="#/explore" class="btn-primary px-8 py-3.5 rounded-xl text-base inline-flex items-center justify-center gap-2">Explore Projects <i class="fas fa-arrow-right text-sm"></i></a><a href="' +
+          (CU ? "#/create" : "#/register") +
+          '" class="btn-secondary px-8 py-3.5 rounded-xl text-base inline-flex items-center justify-center gap-2"><i class="fas fa-upload text-sm"></i> Share Your Project</a></div><div class="flex flex-wrap justify-center gap-8 sm:gap-16 mt-16 fade-in" style="animation-delay:.4s"><div class="text-center"><div class="font-display text-3xl sm:text-4xl font-bold text-fg">' +
+          DB.getProjects().length +
+          '</div><div class="text-fgMuted text-sm mt-1">Projects</div></div><div class="text-center"><div class="font-display text-3xl sm:text-4xl font-bold text-fg">' +
+          DB.getUsers().length +
+          '</div><div class="text-fgMuted text-sm mt-1">Contributors</div></div><div class="text-center"><div class="font-display text-3xl sm:text-4xl font-bold text-fg">' +
+          DB.getContributions().length +
+          '</div><div class="text-fgMuted text-sm mt-1">Contributions</div></div></div></div></section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"><h2 class="font-display text-2xl sm:text-3xl font-bold text-fg text-center mb-4">How it works</h2><p class="text-fgMuted text-center mb-14 max-w-lg mx-auto">Three simple steps to turn abandoned code into completed products</p><div class="grid sm:grid-cols-3 gap-6">' +
+          [
+            {
+              s: "01",
+              i: "fa-cloud-arrow-up",
+              t: "Share",
+              d: "Upload your unfinished project with details about what's done and what's needed.",
+            },
+            {
+              s: "02",
+              i: "fa-handshake",
+              t: "Collaborate",
+              d: "Others discover your project, request to join, and contribute their skills.",
+            },
+            {
+              s: "03",
+              i: "fa-trophy",
+              t: "Complete & Earn",
+              d: "Finish the project together. Everyone earns points, badges, and reputation.",
+            },
+          ]
+            .map(
+              (x, j) =>
+                '<div class="card-base p-8 relative overflow-hidden group slide-up" style="animation-delay:' +
+                j * 0.1 +
+                's"><div class="absolute top-0 right-0 font-display text-8xl font-bold text-white/[0.02] leading-none select-none">' +
+                x.s +
+                '</div><div class="w-12 h-12 rounded-xl bg-accentDim flex items-center justify-center mb-5 group-hover:bg-accent/20"><i class="fas ' +
+                x.i +
+                ' text-accent"></i></div><h3 class="font-display text-xl font-semibold text-fg mb-2">' +
+                x.t +
+                '</h3><p class="text-fgMuted text-sm leading-relaxed">' +
+                x.d +
+                "</p></div>",
+            )
+            .join("") +
+          '</div></section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"><div class="flex items-center justify-between mb-10"><div><h2 class="font-display text-2xl sm:text-3xl font-bold text-fg">Featured Projects</h2><p class="text-fgMuted mt-1">Looking for contributors</p></div><a href="#/explore" class="text-accent hover:text-accentHover text-sm font-medium">View all <i class="fas fa-arrow-right text-xs"></i></a></div><div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">' +
+          fp.map((p, j) => pCard(p, j)).join("") +
+          '</div></section><section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20"><h2 class="font-display text-2xl sm:text-3xl font-bold text-fg text-center mb-4">Top Contributors</h2><p class="text-fgMuted text-center mb-14">The people bringing projects back to life</p><div class="flex flex-wrap justify-center gap-6">' +
+          tu
+            .map(
+              (u, j) =>
+                '<a href="#/profile/' +
+                u.id +
+                '" class="card-base p-6 flex flex-col items-center gap-3 w-44 hover:border-accent/30 group slide-up" style="animation-delay:' +
+                j * 0.08 +
+                's"><div class="relative"><img src="' +
+                avUrl(u, 120) +
+                '" class="w-16 h-16 rounded-xl object-cover" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+                u.id +
+                "/120/120.jpg'\">" +
+                (j === 0
+                  ? '<div class="absolute -top-1 -right-1 w-5 h-5 bg-accent rounded-full flex items-center justify-center"><i class="fas fa-crown text-bg text-[8px]"></i></div>'
+                  : "") +
+                '</div><div class="text-center"><div class="text-sm font-semibold text-fg group-hover:text-accent">' +
+                esc(u.username) +
+                '</div><div class="text-xs text-fgMuted mt-0.5">' +
+                u.reputation +
+                ' pts</div></div><div class="flex gap-1">' +
+                u.badges
+                  .slice(0, 3)
+                  .map(
+                    (b) =>
+                      '<div class="badge-icon" style="background:' +
+                      badgeInfo(b).bg +
+                      '"><i class="fas ' +
+                      badgeInfo(b).i +
+                      '" style="color:' +
+                      badgeInfo(b).c +
+                      ';font-size:10px"></i></div>',
+                  )
+                  .join("") +
+                "</div></a>",
+            )
+            .join("") +
+          '</div></section><footer class="border-t border-border mt-10"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 flex flex-col sm:flex-row items-center justify-between gap-4"><div class="flex items-center gap-2"><div class="w-6 h-6 rounded-md bg-gradient-to-br from-accent to-yellow-600 flex items-center justify-center"><i class="fas fa-recycle text-bg text-[10px]"></i></div><span class="font-display font-semibold text-sm text-fgMuted">SecondChance</span></div><p class="text-fgDim text-xs">Built with care. Every project deserves completion.</p></div></footer></main>'
+        );
+      }
+
+      /* ===== EXPLORE ===== */
+      function pgExplore() {
+        const cats = [
+            "All",
+            "Web App",
+            "Mobile",
+            "Game",
+            "API",
+            "Library",
+            "ML/AI",
+            "DevTools",
+            "Design",
+          ],
+          stats = ["All", "open", "in-progress", "completed"];
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16"><div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8 slide-up"><h1 class="font-display text-3xl sm:text-4xl font-bold text-fg">Explore Projects</h1><p class="text-fgMuted mt-2">Find an unfinished project that needs your skills</p></div><div class="flex flex-col lg:flex-row gap-4 mb-8 slide-up" style="animation-delay:.1s"><div class="relative flex-1"><i class="fas fa-search absolute left-4 top-1/2 -translate-y-1/2 text-fgDim text-sm"></i><input type="text" id="si" placeholder="Search projects..." class="w-full pl-11 pr-4 py-3 rounded-xl text-sm" oninput="filterP()"></div><div class="flex gap-3 flex-wrap"><select id="cf" class="px-4 py-3 rounded-xl text-sm min-w-[140px]" onchange="filterP()">' +
+          cats
+            .map(
+              (c) =>
+                '<option value="' +
+                c +
+                '">' +
+                (c === "All" ? "All Categories" : c) +
+                "</option>",
+            )
+            .join("") +
+          '</select><select id="sf" class="px-4 py-3 rounded-xl text-sm min-w-[130px]" onchange="filterP()">' +
+          stats
+            .map(
+              (s) =>
+                '<option value="' +
+                s +
+                '">' +
+                (s === "All"
+                  ? "All Status"
+                  : s[0].toUpperCase() + s.slice(1).replace("-", " ")) +
+                "</option>",
+            )
+            .join("") +
+          '</select><select id="srt" class="px-4 py-3 rounded-xl text-sm min-w-[130px]" onchange="filterP()"><option value="newest">Newest</option><option value="oldest">Oldest</option><option value="ph">Most Progress</option><option value="pl">Least Progress</option><option value="mc">Most Contributors</option></select></div></div><div id="rc" class="text-sm text-fgMuted mb-4"></div><div id="pg" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5"></div><div id="es" class="hidden text-center py-20"><i class="fas fa-search text-4xl text-fgDim mb-4"></i><p class="text-fgMuted text-lg">No projects match your filters</p></div></div></main>'
+        );
+      }
+      function filterP() {
+        const s = document.getElementById("si").value.toLowerCase(),
+          c = document.getElementById("cf").value,
+          st = document.getElementById("sf").value,
+          so = document.getElementById("srt").value;
+        let ps = DB.getProjects();
+        if (s)
+          ps = ps.filter(
+            (p) =>
+              p.title.toLowerCase().includes(s) ||
+              p.description.toLowerCase().includes(s) ||
+              p.tags.some((t) => t.toLowerCase().includes(s)) ||
+              p.neededSkills.some((sk) => sk.toLowerCase().includes(s)),
+          );
+        if (c !== "All") ps = ps.filter((p) => p.category === c);
+        if (st !== "All") ps = ps.filter((p) => p.status === st);
+        switch (so) {
+          case "oldest":
+            ps.sort((a, b) => a.createdAt - b.createdAt);
+            break;
+          case "ph":
+            ps.sort((a, b) => b.progress - a.progress);
+            break;
+          case "pl":
+            ps.sort((a, b) => a.progress - b.progress);
+            break;
+          case "mc":
+            ps.sort((a, b) => b.contributors.length - a.contributors.length);
+            break;
+          default:
+            ps.sort((a, b) => b.createdAt - a.createdAt);
+        }
+        const g = document.getElementById("pg"),
+          e = document.getElementById("es"),
+          rc = document.getElementById("rc");
+        if (!ps.length) {
+          g.innerHTML = "";
+          g.classList.add("hidden");
+          e.classList.remove("hidden");
+          rc.textContent = "";
+        } else {
+          e.classList.add("hidden");
+          g.classList.remove("hidden");
+          rc.textContent =
+            ps.length + " project" + (ps.length !== 1 ? "s" : "") + " found";
+          g.innerHTML = ps.map((p, i) => pCard(p, i)).join("");
+        }
+      }
+
+      /* ===== PROJECT DETAIL ===== */
+      function pgProject(id) {
+        const p = DB.getProject(id);
+        if (!p)
+          return (
+            nav() +
+            '<main class="relative z-10 pt-24 text-center"><p class="text-fgMuted text-lg">Project not found</p></main>'
+          );
+        const cr = DB.getUser(p.creatorId),
+          cbs = p.contributors.map((uid) => DB.getUser(uid)).filter(Boolean),
+          reqs = DB.getRequestsForProject(id),
+          pend = reqs.filter((r) => r.status === "pending"),
+          conts = DB.getContributionsForProject(id).sort((a, b) => b.ts - a.ts),
+          isCr = CU && CU.id === p.creatorId,
+          isCb = CU && p.contributors.includes(CU.id),
+          hasPend = CU && pend.some((r) => r.userId === CU.id);
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="flex items-center gap-2 text-sm text-fgDim mb-6 fade-in"><a href="#/" class="hover:text-fgMuted">Home</a><i class="fas fa-chevron-right text-[8px]"></i><a href="#/explore" class="hover:text-fgMuted">Explore</a><i class="fas fa-chevron-right text-[8px]"></i><span class="text-fgMuted">' +
+          esc(p.title) +
+          '</span></div><div class="grid lg:grid-cols-3 gap-8"><div class="lg:col-span-2 space-y-6"><div class="card-base p-6 sm:p-8 slide-up"><div class="flex items-start justify-between gap-4 mb-4"><div class="flex items-center gap-3"><div class="w-12 h-12 rounded-xl bg-accentDim flex items-center justify-center flex-shrink-0"><i class="fas ' +
+          catIcon(p.category) +
+          ' text-accent text-lg"></i></div><div><span class="text-xs font-medium px-2.5 py-1 rounded-full ' +
+          (p.status === "completed"
+            ? "bg-successDim text-success"
+            : p.status === "in-progress"
+              ? "bg-accentDim text-accent"
+              : "bg-tealDim text-teal") +
+          '">' +
+          (p.status === "completed"
+            ? "Completed"
+            : p.status === "in-progress"
+              ? "In Progress"
+              : "Open") +
+          '</span><span class="text-xs text-fgDim ml-2">' +
+          p.category +
+          "</span></div></div>" +
+          (isCr
+            ? '<div class="flex gap-2"><a href="#/edit/' +
+              p.id +
+              '" class="btn-secondary px-3 py-2 rounded-lg text-xs"><i class="fas fa-pen mr-1"></i>Edit</a><button onclick="delProj(\'' +
+              p.id +
+              '\')" class="btn-danger px-3 py-2 rounded-lg text-xs"><i class="fas fa-trash mr-1"></i>Delete</button></div>'
+            : "") +
+          '</div><h1 class="font-display text-2xl sm:text-3xl font-bold text-fg mb-3">' +
+          esc(p.title) +
+          '</h1><p class="text-fgMuted leading-relaxed">' +
+          esc(p.description) +
+          "</p>" +
+          (p.links && p.links.length
+            ? '<div class="mt-4 flex flex-wrap gap-2">' +
+              p.links
+                .map(
+                  (l) =>
+                    '<a href="' +
+                    esc(l) +
+                    '" target="_blank" rel="noopener" class="text-xs text-accent hover:text-accentHover flex items-center gap-1"><i class="fas fa-external-link-alt"></i>' +
+                    esc(l).substring(0, 40) +
+                    (l.length > 40 ? "..." : "") +
+                    "</a>",
+                )
+                .join("") +
+              "</div>"
+            : "") +
+          '<div class="mt-6 p-4 rounded-xl bg-white/[0.02] border border-border/50"><div class="flex items-center justify-between text-sm mb-2"><span class="text-fgMuted">Progress</span><span class="font-semibold font-display" style="color:' +
+          progressColor(p.progress) +
+          '">' +
+          p.progress +
+          '%</span></div><div class="w-full h-2.5 bg-white/5 rounded-full overflow-hidden"><div class="progress-bar h-full rounded-full" style="width:' +
+          p.progress +
+          "%;background:" +
+          progressColor(p.progress) +
+          '"></div></div></div>' +
+          (p.tags && p.tags.length
+            ? '<div class="mt-4 flex flex-wrap gap-2">' +
+              p.tags
+                .map(
+                  (t) =>
+                    '<span class="text-xs px-2.5 py-1 rounded-full bg-white/5 text-fgMuted">#' +
+                    esc(t) +
+                    "</span>",
+                )
+                .join("") +
+              "</div>"
+            : "") +
+          '</div><div class="card-base p-6 slide-up" style="animation-delay:.1s"><h2 class="font-display font-semibold text-fg mb-4 flex items-center gap-2"><i class="fas fa-tools text-accent text-sm"></i>Needed Skills</h2><div class="flex flex-wrap gap-2">' +
+          p.neededSkills
+            .map(
+              (s) =>
+                '<span class="px-3 py-1.5 rounded-lg bg-accentDim text-accent text-sm font-medium">' +
+                esc(s) +
+                "</span>",
+            )
+            .join("") +
+          "</div></div>" +
+          (p.files && p.files.length
+            ? '<div class="card-base p-6 slide-up" style="animation-delay:.15s"><h2 class="font-display font-semibold text-fg mb-4 flex items-center gap-2"><i class="fas fa-folder-open text-teal text-sm"></i>Files</h2><div class="space-y-2">' +
+              p.files
+                .map(
+                  (f) =>
+                    '<div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02] border border-border/50"><i class="fas fa-file-code text-fgDim"></i><span class="text-sm text-fgMuted">' +
+                    esc(f) +
+                    "</span></div>",
+                )
+                .join("") +
+              "</div></div>"
+            : "") +
+          '<div class="card-base p-6 slide-up" style="animation-delay:.2s"><h2 class="font-display font-semibold text-fg mb-4 flex items-center gap-2"><i class="fas fa-history text-accent text-sm"></i>Contribution History</h2>' +
+          (conts.length === 0
+            ? '<p class="text-fgDim text-sm">No contributions yet.</p>'
+            : '<div class="space-y-3">' +
+              conts
+                .map((c) => {
+                  const u = DB.getUser(c.userId);
+                  return (
+                    '<div class="flex items-start gap-3 p-3 rounded-lg bg-white/[0.02]"><img src="' +
+                    avUrl(u, 48) +
+                    '" class="w-8 h-8 rounded-lg object-cover mt-0.5" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+                    (u ? u.id : "x") +
+                    '/48/48.jpg\'"><div class="flex-1 min-w-0"><div class="flex items-center gap-2"><a href="#/profile/' +
+                    c.userId +
+                    '" class="text-sm font-medium text-fg hover:text-accent">' +
+                    esc(u ? u.username : "?") +
+                    '</a><span class="text-xs text-fgDim">' +
+                    timeAgo(c.ts) +
+                    '</span></div><p class="text-sm text-fgMuted mt-0.5">' +
+                    esc(c.action) +
+                    "</p></div></div>"
+                  );
+                })
+                .join("") +
+              "</div>") +
+          '</div></div><div class="space-y-6"><div class="card-base p-6 slide-up" style="animation-delay:.05s"><h3 class="text-xs font-semibold text-fgDim uppercase tracking-wider mb-4">Original Creator</h3><a href="#/profile/' +
+          (cr ? cr.id : "") +
+          '" class="flex items-center gap-3 group"><img src="' +
+          avUrl(cr, 96) +
+          '" class="w-12 h-12 rounded-xl object-cover" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+          (cr ? cr.id : "x") +
+          '/96/96.jpg\'"><div><div class="font-semibold text-fg group-hover:text-accent">' +
+          esc(cr ? cr.username : "?") +
+          '</div><div class="text-xs text-fgDim">Created ' +
+          timeAgo(p.createdAt) +
+          '</div></div></a><div class="mt-3 p-3 rounded-lg bg-accentDim border border-accent/10"><div class="flex items-center gap-2 text-xs text-accent"><i class="fas fa-shield-alt"></i><span>Ownership verified and protected</span></div></div></div><div class="card-base p-6 slide-up" style="animation-delay:.1s"><h3 class="text-xs font-semibold text-fgDim uppercase tracking-wider mb-4">Contributors (' +
+          cbs.length +
+          ")</h3>" +
+          (cbs.length === 0
+            ? '<p class="text-fgDim text-sm">No contributors yet.</p>'
+            : '<div class="space-y-3">' +
+              cbs
+                .map(
+                  (u) =>
+                    '<div class="flex items-center gap-3"><a href="#/profile/' +
+                    u.id +
+                    '" class="flex items-center gap-3 group flex-1 min-w-0"><img src="' +
+                    avUrl(u, 64) +
+                    '" class="w-9 h-9 rounded-lg object-cover" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+                    u.id +
+                    '/64/64.jpg\'"><div class="flex-1 min-w-0"><div class="text-sm font-medium text-fg group-hover:text-accent truncate">' +
+                    esc(u.username) +
+                    '</div><div class="text-xs text-fgDim">' +
+                    u.reputation +
+                    " pts</div></div></a><button onclick=\"startConvo('" +
+                    p.id +
+                    "','" +
+                    u.id +
+                    '\')" class="p-2 rounded-lg text-fgDim hover:text-accent hover:bg-accentDim" title="Message"><i class="fas fa-comment text-xs"></i></button></div>',
+                )
+                .join("") +
+              "</div>") +
+          "</div>" +
+          (CU
+            ? '<div class="card-base p-6 slide-up" style="animation-delay:.15s">' +
+              (isCr
+                ? '<div class="text-center"><div class="w-12 h-12 rounded-xl bg-accentDim flex items-center justify-center mx-auto mb-3"><i class="fas fa-crown text-accent"></i></div><p class="text-sm font-semibold text-fg">You are the creator</p><p class="text-xs text-fgMuted mt-1">' +
+                  pend.length +
+                  " pending request" +
+                  (pend.length !== 1 ? "s" : "") +
+                  "</p></div>"
+                : isCb
+                  ? '<div class="text-center"><div class="w-12 h-12 rounded-xl bg-tealDim flex items-center justify-center mx-auto mb-3"><i class="fas fa-check text-teal"></i></div><p class="text-sm font-semibold text-fg">You are a contributor</p><div class="flex gap-2 mt-3"><button onclick="startConvo(\'' +
+                    p.id +
+                    "','" +
+                    p.creatorId +
+                    '\')" class="btn-teal px-4 py-2 rounded-lg text-xs flex-1"><i class="fas fa-comment mr-1"></i>Message Owner</button><button onclick="leaveProj(\'' +
+                    p.id +
+                    '\')" class="btn-danger px-4 py-2 rounded-lg text-xs flex-1">Leave</button></div></div>'
+                  : hasPend
+                    ? '<div class="text-center"><div class="w-12 h-12 rounded-xl bg-accentDim flex items-center justify-center mx-auto mb-3"><i class="fas fa-clock text-accent"></i></div><p class="text-sm font-semibold text-fg">Request Pending</p></div>'
+                    : p.status === "completed"
+                      ? '<div class="text-center"><div class="w-12 h-12 rounded-xl bg-successDim flex items-center justify-center mx-auto mb-3"><i class="fas fa-flag-checkered text-success"></i></div><p class="text-sm font-semibold text-fg">Completed</p></div>'
+                      : '<div><textarea id="jm" rows="3" placeholder="Why do you want to join?" class="w-full rounded-xl text-sm mb-3 resize-none"></textarea><button onclick="joinReq(\'' +
+                        p.id +
+                        '\')" class="btn-primary w-full py-3 rounded-xl text-sm"><i class="fas fa-hand-paper mr-2"></i>Request to Join</button></div>') +
+              "</div>"
+            : '<div class="card-base p-6 text-center slide-up"><p class="text-sm text-fgMuted mb-3">Log in to join</p><a href="#/login" class="btn-primary w-full py-3 rounded-xl text-sm inline-block">Log in</a></div>') +
+          (isCr && pend.length
+            ? '<div class="card-base p-6 slide-up" style="animation-delay:.2s"><h3 class="text-xs font-semibold text-fgDim uppercase tracking-wider mb-4">Pending Requests (' +
+              pend.length +
+              ')</h3><div class="space-y-3">' +
+              pend
+                .map((r) => {
+                  const ru = DB.getUser(r.userId);
+                  return (
+                    '<div class="p-3 rounded-lg bg-white/[0.02] border border-border/50"><div class="flex items-center gap-2 mb-2"><img src="' +
+                    avUrl(ru, 48) +
+                    '" class="w-7 h-7 rounded-md object-cover" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+                    (ru ? ru.id : "x") +
+                    '/48/48.jpg\'"><a href="#/profile/' +
+                    r.userId +
+                    '" class="text-sm font-medium text-fg hover:text-accent">' +
+                    esc(ru ? ru.username : "?") +
+                    '</a><span class="text-xs text-fgDim ml-auto">' +
+                    timeAgo(r.createdAt) +
+                    '</span></div><p class="text-xs text-fgMuted mb-3">' +
+                    esc(r.message) +
+                    '</p><div class="flex gap-2"><button onclick="handleReq(\'' +
+                    r.id +
+                    "','accepted','" +
+                    p.id +
+                    '\')" class="btn-teal px-3 py-1.5 rounded-lg text-xs flex-1"><i class="fas fa-check mr-1"></i>Accept</button><button onclick="handleReq(\'' +
+                    r.id +
+                    "','rejected','" +
+                    p.id +
+                    '\')" class="btn-danger px-3 py-1.5 rounded-lg text-xs flex-1"><i class="fas fa-times mr-1"></i>Reject</button></div></div>'
+                  );
+                })
+                .join("") +
+              "</div></div>"
+            : "") +
+          "</div></div></div></main>"
+        );
+      }
+
+      /* ===== ACTIONS ===== */
+      function joinReq(pid) {
+        const m = document.getElementById("jm").value.trim();
+        if (!m) {
+          showToast("Please explain why you want to join", "error");
+          return;
+        }
+        const p = DB.getProject(pid);
+        DB.addRequest({
+          id: DB._id(),
+          projectId: pid,
+          userId: CU.id,
+          message: m,
+          status: "pending",
+          createdAt: Date.now(),
+        });
+        DB.addNotification({
+          id: DB._id(),
+          userId: p.creatorId,
+          type: "new_request",
+          message: CU.username + ' wants to join "' + p.title + '"',
+          projectId: pid,
+          read: false,
+          createdAt: Date.now(),
+        });
+        showToast("Request sent!", "success");
+        renderApp();
+      }
+      function handleReq(rid, status, pid) {
+        const r = DB.updateRequest(rid, { status });
+        if (!r) return;
+        const p = DB.getProject(pid);
+        if (status === "accepted") {
+          if (p && !p.contributors.includes(r.userId))
+            DB.updateProject(pid, {
+              contributors: [...p.contributors, r.userId],
+            });
+          const u = DB.getUser(r.userId);
+          if (u) {
+            const nb = [...(u.badges || [])];
+            if (
+              !nb.includes("collaborator") &&
+              DB.getProjects().filter((x) => x.contributors.includes(r.userId))
+                .length >= 3
+            )
+              nb.push("collaborator");
+            DB.updateUser(r.userId, {
+              reputation: (u.reputation || 0) + 15,
+              badges: nb,
+            });
+          }
+          DB.addNotification({
+            id: DB._id(),
+            userId: r.userId,
+            type: "request_accepted",
+            message: 'Your request to join "' + p.title + '" was accepted!',
+            projectId: pid,
+            read: false,
+            createdAt: Date.now(),
+          });
+          showToast("Accepted!", "success");
+        } else {
+          DB.addNotification({
+            id: DB._id(),
+            userId: r.userId,
+            type: "request_rejected",
+            message: 'Your request to join "' + p.title + '" was declined.',
+            projectId: pid,
+            read: false,
+            createdAt: Date.now(),
+          });
+          showToast("Rejected.", "info");
+        }
+        renderApp();
+      }
+      function leaveProj(pid) {
+        const p = DB.getProject(pid);
+        if (!p) return;
+        DB.updateProject(pid, {
+          contributors: p.contributors.filter((c) => c !== CU.id),
+        });
+        DB.addContributions([
+          {
+            id: DB._id(),
+            projectId: pid,
+            userId: CU.id,
+            action: "Left the project",
+            ts: Date.now(),
+          },
+        ]);
+        showToast("Left the project.", "info");
+        renderApp();
+      }
+      function delProj(pid) {
+        const p = DB.getProject(pid);
+        if (!p || p.creatorId !== CU.id) return;
+        const el = document.createElement("div");
+        el.id = "cfm";
+        el.className =
+          "fixed inset-0 z-[9999] flex items-center justify-center p-4";
+        el.innerHTML =
+          '<div class="absolute inset-0 bg-black/70" onclick="this.parentElement.remove()"></div><div class="relative glass-strong rounded-2xl p-6 max-w-sm w-full slide-up"><h3 class="font-display font-semibold text-fg text-lg mb-2">Delete Project</h3><p class="text-fgMuted text-sm mb-6">Delete "' +
+          esc(p.title) +
+          '"? This cannot be undone.</p><div class="flex gap-3"><button onclick="this.closest(\'#cfm\').remove()" class="btn-secondary flex-1 py-2.5 rounded-xl text-sm">Cancel</button><button id="cfm-btn" class="btn-danger flex-1 py-2.5 rounded-xl text-sm">Delete</button></div></div>';
+        document.body.appendChild(el);
+        document.getElementById("cfm-btn").onclick = () => {
+          el.remove();
+          DB.deleteProject(pid);
+          DB.setRequests(DB.getRequests().filter((r) => r.projectId !== pid));
+          DB.setContributions(
+            DB.getContributions().filter((c) => c.projectId !== pid),
+          );
+          showToast("Deleted.", "success");
+          R.nav("/explore");
+          renderApp();
+        };
+      }
+      function completeProj(pid) {
+        DB.updateProject(pid, {
+          status: "completed",
+          progress: 100,
+          updatedAt: Date.now(),
+        });
+        const p = DB.getProject(pid);
+        [p.creatorId, ...p.contributors].forEach((uid) => {
+          const u = DB.getUser(uid);
+          if (u) {
+            const nb = [...(u.badges || [])];
+            if (!nb.includes("finisher")) nb.push("finisher");
+            DB.updateUser(uid, {
+              reputation: (u.reputation || 0) + 50,
+              badges: nb,
+            });
+          }
+        });
+        DB.addContributions([
+          {
+            id: DB._id(),
+            projectId: pid,
+            userId: CU.id,
+            action: "Marked project as completed",
+            ts: Date.now(),
+          },
+        ]);
+        showToast("Completed! +50 pts each, Finisher badge", "success");
+        renderApp();
+      }
+
+      /* ===== MESSAGING ===== */
+      function startConvo(pid, uid) {
+        if (!CU) {
+          R.nav("/login");
+          renderApp();
+          return;
+        }
+        if (uid === CU.id) return;
+        let c = DB.findConvo(pid, CU.id, uid);
+        if (!c) c = DB.createConvo(pid, [CU.id, uid]);
+        R.nav("/messages/" + c.id);
+        renderApp();
+      }
+
+      let msgSearchQuery = "";
+      function draftKey(cid) {
+        return "sc_msg_draft_" + (CU ? CU.id : "anon") + "_" + cid;
+      }
+      function saveMsgDraft(cid, txt) {
+        localStorage.setItem(draftKey(cid), txt || "");
+      }
+      function loadMsgDraft(cid) {
+        return localStorage.getItem(draftKey(cid)) || "";
+      }
+      function clearMsgDraft(cid) {
+        localStorage.removeItem(draftKey(cid));
+      }
+      function getVisibleConvos() {
+        const convos = DB.getConvosForUser(CU.id);
+        const q = msgSearchQuery.trim().toLowerCase();
+        if (!q) return convos;
+        return convos.filter((c) => {
+          const oid = c.participants.find((p) => p !== CU.id),
+            ou = DB.getUser(oid),
+            pr = DB.getProject(c.projectId),
+            lm = DB.lastMsg(c.id);
+          return (
+            (ou?.username || "").toLowerCase().includes(q) ||
+            (pr?.title || "").toLowerCase().includes(q) ||
+            (lm?.content || "").toLowerCase().includes(q)
+          );
+        });
+      }
+      function convListHtml() {
+        const convos = getVisibleConvos();
+        if (!convos.length) {
+          if (msgSearchQuery.trim()) {
+            return '<div class="p-8 text-center"><i class="fas fa-search text-3xl text-fgDim mb-3"></i><p class="text-fgMuted text-sm">No conversations match your search</p></div>';
+          }
+          return '<div class="p-8 text-center"><i class="fas fa-comment-dots text-3xl text-fgDim mb-3"></i><p class="text-fgMuted text-sm">No conversations yet</p><p class="text-fgDim text-xs mt-1">Join a project and message contributors</p></div>';
+        }
+        return convos
+          .map((c) => {
+            const oid = c.participants.find((p) => p !== CU.id),
+              ou = DB.getUser(oid),
+              pr = DB.getProject(c.projectId),
+              lm = DB.lastMsg(c.id),
+              ur = DB.unreadCount(c.id, CU.id),
+              isOpen = window.location.hash === "#/messages/" + c.id;
+            return (
+              '<div class="msg-item' +
+              (ur > 0 || isOpen ? " active" : "") +
+              '" onclick="R.nav(\'/messages/' +
+              c.id +
+              '\');renderApp()"><div class="flex items-center gap-3"><img src="' +
+              avUrl(ou, 64) +
+              '" class="w-10 h-10 rounded-xl object-cover flex-shrink-0" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+              (ou ? ou.id : "x") +
+              '/64/64.jpg\'"><div class="flex-1 min-w-0"><div class="flex items-center justify-between"><span class="text-sm font-semibold text-fg truncate">' +
+              esc(ou ? ou.username : "?") +
+              "</span>" +
+              (lm
+                ? '<span class="text-[10px] text-fgDim flex-shrink-0 ml-2">' +
+                  timeShort(lm.ts) +
+                  "</span>"
+                : "") +
+              '</div><div class="text-xs text-fgDim truncate mt-0.5">' +
+              (pr ? esc(pr.title) : "Unknown project") +
+              "</div>" +
+              (lm
+                ? '<div class="text-xs text-fgMuted truncate mt-1 ' +
+                  (ur > 0 ? "text-fg font-medium" : "") +
+                  '">' +
+                  (lm.senderId === CU.id
+                    ? '<span class="text-fgDim">You: </span>'
+                    : "") +
+                  esc(lm.content) +
+                  "</div>"
+                : '<div class="text-xs text-fgDim mt-1">No messages yet</div>') +
+              "</div>" +
+              (ur > 0
+                ? '<div class="w-5 h-5 bg-accent rounded-full flex items-center justify-center flex-shrink-0"><span class="text-[10px] font-bold text-bg">' +
+                  ur +
+                  "</span></div>"
+                : "") +
+              "</div></div>"
+            );
+          })
+          .join("");
+      }
+      function setConvSearch(q) {
+        msgSearchQuery = q || "";
+        refreshConvList();
+      }
+
+      function pgMessages(openConvoId) {
+        if (!CU)
+          return (
+            nav() +
+            '<main class="relative z-10 pt-24 text-center"><p class="text-fgMuted">Please log in</p></main>'
+          );
+        // Full-screen messaging layout — no navbar, its own header
+        let html = '<div class="msg-fullscreen" id="msg-fs">';
+        // Sidebar
+        html += '<div class="msg-sidebar" id="msg-side">';
+        html +=
+          '<div class="p-4 border-b border-border flex items-center gap-3"><a href="#/" class="p-2 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5"><i class="fas fa-arrow-left text-sm"></i></a><h1 class="font-display text-lg font-bold text-fg">Messages</h1></div>';
+        html +=
+          '<div class="p-3 border-b border-border/70"><div class="relative"><i class="fas fa-search absolute left-3 top-1/2 -translate-y-1/2 text-fgDim text-xs"></i><input type="text" value="' +
+          esc(msgSearchQuery) +
+          '" oninput="setConvSearch(this.value)" placeholder="Search conversations" class="w-full pl-9 pr-3 py-2.5 rounded-lg text-sm"></div></div>';
+        html += '<div class="flex-1 overflow-y-auto" id="conv-list">';
+        html += convListHtml();
+        html += "</div></div>";
+        // Main chat area
+        html += '<div class="msg-main" id="msg-main">';
+        if (openConvoId) {
+          // Will be populated by openConvo()
+          html +=
+            '<div class="flex-1 flex items-center justify-center"><p class="text-fgDim">Loading...</p></div>';
+        } else {
+          html +=
+            '<div class="flex-1 flex items-center justify-center"><div class="text-center"><i class="fas fa-comments text-4xl text-fgDim mb-4"></i><p class="text-fgMuted">Select a conversation to start messaging</p></div></div>';
+        }
+        html += "</div></div>";
+        return html;
+      }
+
+      function openConvo(cid) {
+        // Keep URL in sync with the opened conversation so refresh restores this chat.
+        if (window.location.hash !== "#/messages/" + cid) {
+          history.replaceState(null, "", "#/messages/" + cid);
+        }
+        DB.markRead(cid, CU.id);
+        const conv = DB.getConversation(cid);
+        if (!conv) return;
+        const oid = conv.participants.find((p) => p !== CU.id),
+          ou = DB.getUser(oid),
+          pr = DB.getProject(conv.projectId),
+          msgs = DB.getMsgsForConvo(cid);
+        const main = document.getElementById("msg-main");
+        if (!main) return;
+        // On mobile, hide sidebar, show main
+        const side = document.getElementById("msg-side");
+        if (side && window.innerWidth < 769)
+          side.classList.add("mobile-hidden");
+        main.classList.add("mobile-open");
+        main.style.display = "flex";
+
+        let h = "";
+        // Header
+        h +=
+          '<div class="px-4 sm:px-6 py-3 border-b border-border flex items-center gap-3 flex-shrink-0" style="background:rgba(22,22,22,.6);backdrop-filter:blur(12px)">';
+        h +=
+          '<button onclick="backToConvList()" class="md:hidden p-2 rounded-lg text-fgMuted hover:text-fg hover:bg-white/5 mr-1"><i class="fas fa-arrow-left text-sm"></i></button>';
+        h +=
+          '<img src="' +
+          avUrl(ou, 64) +
+          '" class="w-9 h-9 rounded-lg object-cover flex-shrink-0" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+          (ou ? ou.id : "x") +
+          "/64/64.jpg'\">";
+        h +=
+          '<div class="flex-1 min-w-0"><a href="#/profile/' +
+          oid +
+          '" class="text-sm font-semibold text-fg hover:text-accent block truncate">' +
+          esc(ou ? ou.username : "?") +
+          "</a>";
+        if (pr)
+          h +=
+            '<a href="#/project/' +
+            pr.id +
+            '" class="text-xs text-fgDim hover:text-accent block truncate"><i class="fas ' +
+            catIcon(pr.category) +
+            ' mr-1"></i>' +
+            esc(pr.title) +
+            "</a>";
+        h += "</div></div>";
+        // Messages
+        h +=
+          '<div class="flex-1 overflow-y-auto px-4 sm:px-6 py-4" id="msg-scroll">';
+        if (msgs.length === 0) {
+          h +=
+            '<div class="flex flex-col items-center justify-center h-full"><div class="w-14 h-14 rounded-2xl bg-accentDim flex items-center justify-center mb-3"><i class="fas fa-hand-wave text-accent text-xl"></i></div><p class="text-fgMuted text-sm">Start the conversation</p><p class="text-fgDim text-xs mt-1">Discuss the project, share ideas, coordinate</p></div>';
+        } else {
+          h += '<div class="space-y-3">';
+          msgs.forEach((m) => {
+            const self = m.senderId === CU.id,
+              sender = DB.getUser(m.senderId);
+            h +=
+              '<div class="flex ' +
+              (self ? "justify-end" : "justify-start") +
+              ' items-end gap-2 fade-in">';
+            if (!self)
+              h +=
+                '<img src="' +
+                avUrl(sender, 48) +
+                '" class="w-7 h-7 rounded-lg object-cover flex-shrink-0 mb-5" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+                (sender ? sender.id : "x") +
+                "/48/48.jpg'\">";
+            else h += '<div class="w-7 flex-shrink-0"></div>';
+            h +=
+              '<div><div class="msg-bubble ' +
+              (self ? "msg-self" : "msg-other") +
+              '">' +
+              esc(m.content) +
+              "</div>";
+            h +=
+              '<div class="text-[10px] text-fgDim mt-1 ' +
+              (self ? "text-right" : "") +
+              '">' +
+              timeShort(m.ts) +
+              "</div></div></div>";
+          });
+          h += "</div>";
+        }
+        h += "</div>";
+        // Input
+        h +=
+          '<div class="msg-input-bar flex-shrink-0"><textarea id="msg-in" rows="1" placeholder="Type a message..." onkeydown="msgKey(event,\'' +
+          cid +
+          "')\" oninput=\"autoGrow(this);saveMsgDraft('" +
+          cid +
+          "',this.value)\">" +
+          esc(loadMsgDraft(cid)) +
+          "</textarea><button onclick=\"sendMsg('" +
+          cid +
+          '\')" class="btn-primary w-10 h-10 rounded-xl flex items-center justify-center flex-shrink-0" aria-label="Send"><i class="fas fa-paper-plane text-sm"></i></button></div>';
+        main.innerHTML = h;
+        // Scroll to bottom
+        requestAnimationFrame(() => {
+          const s = document.getElementById("msg-scroll");
+          if (s) s.scrollTop = s.scrollHeight;
+        });
+        // Focus input
+        requestAnimationFrame(() => {
+          const inp = document.getElementById("msg-in");
+          if (inp) {
+            autoGrow(inp);
+            inp.focus();
+          }
+        });
+        // Refresh sidebar unread counts
+        refreshConvList();
+      }
+
+      function sendMsg(cid) {
+        const inp = document.getElementById("msg-in");
+        if (!inp) return;
+        const txt = inp.value.trim();
+        if (!txt) return;
+        DB.addMsg({
+          id: DB._id(),
+          conversationId: cid,
+          senderId: CU.id,
+          content: txt,
+          ts: Date.now(),
+          readBy: [CU.id],
+        });
+        clearMsgDraft(cid);
+        const conv = DB.getConversation(cid);
+        if (conv) {
+          const oid = conv.participants.find((p) => p !== CU.id),
+            pr = DB.getProject(conv.projectId);
+          if (oid && pr)
+            DB.addNotification({
+              id: DB._id(),
+              userId: oid,
+              type: "new_message",
+              message:
+                CU.username + ' sent you a message about "' + pr.title + '"',
+              projectId: conv.projectId,
+              read: false,
+              createdAt: Date.now(),
+            });
+        }
+        openConvo(cid);
+      }
+
+      function msgKey(e, cid) {
+        if (e.key === "Escape" && window.innerWidth < 769) {
+          e.preventDefault();
+          backToConvList();
+          return;
+        }
+        if (e.key === "Enter" && !e.shiftKey) {
+          e.preventDefault();
+          sendMsg(cid);
+        }
+      }
+      function autoGrow(el) {
+        el.style.height = "auto";
+        el.style.height = Math.min(el.scrollHeight, 120) + "px";
+      }
+      function backToConvList() {
+        const s = document.getElementById("msg-side"),
+          m = document.getElementById("msg-main");
+        if (s) s.classList.remove("mobile-hidden");
+        if (m) {
+          m.classList.remove("mobile-open");
+          m.style.display = window.innerWidth < 769 ? "none" : "flex";
+          m.innerHTML =
+            '<div class="flex-1 flex items-center justify-center"><div class="text-center"><i class="fas fa-comments text-4xl text-fgDim mb-4"></i><p class="text-fgMuted">Select a conversation to start messaging</p></div></div>';
+        }
+        if (window.location.hash !== "#/messages") {
+          history.replaceState(null, "", "#/messages");
+        }
+      }
+      function refreshConvList() {
+        const el = document.getElementById("conv-list");
+        if (!el) return;
+        el.innerHTML = convListHtml();
+      }
+
+      /* ===== CREATE/EDIT PROJECT ===== */
+      function pgCreate(eid) {
+        const isE = !!eid;
+        let p = null;
+        if (isE) {
+          p = DB.getProject(eid);
+          if (!p || p.creatorId !== CU?.id)
+            return (
+              nav() +
+              '<main class="relative z-10 pt-24 text-center"><p class="text-fgMuted">Denied</p></main>'
+            );
+        }
+        const cats = [
+          "Web App",
+          "Mobile",
+          "Game",
+          "API",
+          "Library",
+          "ML/AI",
+          "DevTools",
+          "Design",
+        ];
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16"><div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8 slide-up"><h1 class="font-display text-3xl font-bold text-fg">' +
+          (isE ? "Edit Project" : "Share a Project") +
+          "</h1></div><form onsubmit=\"handleCreate(event,'" +
+          (eid || "") +
+          '\')" class="space-y-5 slide-up" style="animation-delay:.1s"><div><label class="block text-sm font-medium text-fg mb-2">Title</label><input type="text" id="pt" value="' +
+          (isE ? esc(p.title) : "") +
+          '" required maxlength="100" class="w-full px-4 py-3 rounded-xl text-sm" placeholder="e.g. Chronicle — Journaling App"></div><div><label class="block text-sm font-medium text-fg mb-2">Description</label><textarea id="pd" rows="5" required maxlength="2000" class="w-full px-4 py-3 rounded-xl text-sm resize-none" placeholder="What\'s done, what\'s missing...">' +
+          (isE ? esc(p.description) : "") +
+          '</textarea></div><div class="grid sm:grid-cols-2 gap-5"><div><label class="block text-sm font-medium text-fg mb-2">Category</label><select id="pc" required class="w-full px-4 py-3 rounded-xl text-sm"><option value="">Select</option>' +
+          cats
+            .map(
+              (c) =>
+                '<option value="' +
+                c +
+                '" ' +
+                (isE && p.category === c ? "selected" : "") +
+                ">" +
+                c +
+                "</option>",
+            )
+            .join("") +
+          '</select></div><div><label class="block text-sm font-medium text-fg mb-2">Progress</label><input type="number" id="pp" min="0" max="100" value="' +
+          (isE ? p.progress : 10) +
+          '" required class="w-full px-4 py-3 rounded-xl text-sm"></div></div><div><label class="block text-sm font-medium text-fg mb-2">Needed Skills <span class="text-fgDim font-normal">(comma separated)</span></label><input type="text" id="ps" value="' +
+          (isE ? p.neededSkills.join(", ") : "") +
+          '" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="React, Node.js"></div><div><label class="block text-sm font-medium text-fg mb-2">Tags <span class="text-fgDim font-normal">(comma separated)</span></label><input type="text" id="ptg" value="' +
+          (isE ? (p.tags || []).join(", ") : "") +
+          '" class="w-full px-4 py-3 rounded-xl text-sm"></div><div><label class="block text-sm font-medium text-fg mb-2">Links <span class="text-fgDim font-normal">(one per line)</span></label><textarea id="pl" rows="2" class="w-full px-4 py-3 rounded-xl text-sm resize-none">' +
+          (isE ? (p.links || []).join("\n") : "") +
+          '</textarea></div><div><label class="block text-sm font-medium text-fg mb-2">Files <span class="text-fgDim font-normal">(one per line)</span></label><textarea id="pf" rows="2" class="w-full px-4 py-3 rounded-xl text-sm resize-none">' +
+          (isE ? (p.files || []).join("\n") : "") +
+          '</textarea></div><div class="flex gap-3 pt-2"><button type="submit" class="btn-primary flex-1 py-3.5 rounded-xl text-sm"><i class="fas fa-' +
+          (isE ? "save" : "paper-plane") +
+          ' mr-2"></i>' +
+          (isE ? "Save" : "Publish") +
+          '</button><a href="' +
+          (isE ? "#/project/" + eid : "#/explore") +
+          '" class="btn-secondary px-6 py-3.5 rounded-xl text-sm">Cancel</a></div></form></div></main>'
+        );
+      }
+      function handleCreate(e, eid) {
+        e.preventDefault();
+        const title = document.getElementById("pt").value.trim(),
+          desc = document.getElementById("pd").value.trim(),
+          cat = document.getElementById("pc").value,
+          prog = Math.min(
+            100,
+            Math.max(0, parseInt(document.getElementById("pp").value) || 0),
+          ),
+          skills = document
+            .getElementById("ps")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          tags = document
+            .getElementById("ptg")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          links = document
+            .getElementById("pl")
+            .value.split("\n")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          files = document
+            .getElementById("pf")
+            .value.split("\n")
+            .map((s) => s.trim())
+            .filter(Boolean);
+        if (!title || !desc || !cat) {
+          showToast("Fill all required fields", "error");
+          return;
+        }
+        if (!skills.length) {
+          showToast("Add at least one skill", "error");
+          return;
+        }
+        if (eid) {
+          DB.updateProject(eid, {
+            title,
+            description: desc,
+            category: cat,
+            progress: prog,
+            neededSkills: skills,
+            tags,
+            links,
+            files,
+            updatedAt: Date.now(),
+          });
+          DB.addContributions([
+            {
+              id: DB._id(),
+              projectId: eid,
+              userId: CU.id,
+              action: "Updated project details",
+              ts: Date.now(),
+            },
+          ]);
+          showToast("Updated!", "success");
+          R.nav("/project/" + eid);
+        } else {
+          const p = DB.addProject({
+            id: DB._id(),
+            title,
+            description: desc,
+            category: cat,
+            progress: prog,
+            neededSkills: skills,
+            tags,
+            links,
+            files,
+            creatorId: CU.id,
+            contributors: [],
+            status:
+              prog >= 100 ? "completed" : prog > 0 ? "in-progress" : "open",
+            createdAt: Date.now(),
+            updatedAt: Date.now(),
+          });
+          if (!CU.badges.includes("starter"))
+            DB.updateUser(CU.id, {
+              badges: [...CU.badges, "starter"],
+              reputation: CU.reputation + 10,
+            });
+          else DB.updateUser(CU.id, { reputation: CU.reputation + 10 });
+          DB.addContributions([
+            {
+              id: DB._id(),
+              projectId: p.id,
+              userId: CU.id,
+              action: "Created this project",
+              ts: Date.now(),
+            },
+          ]);
+          showToast("Published! +10 pts", "success");
+          R.nav("/project/" + p.id);
+        }
+        renderApp();
+      }
+
+      /* ===== PROFILE ===== */
+      function pgProfile(uid) {
+        const u = DB.getUser(uid);
+        if (!u)
+          return (
+            nav() +
+            '<main class="relative z-10 pt-24 text-center"><p class="text-fgMuted">User not found</p></main>'
+          );
+        const up = DB.getProjects().filter((p) => p.creatorId === uid),
+          cp = DB.getProjects().filter((p) => p.contributors.includes(uid)),
+          ac = DB.getContributions().filter((c) => c.userId === uid),
+          cc =
+            up.filter((p) => p.status === "completed").length +
+            cp.filter((p) => p.status === "completed").length,
+          own = CU && CU.id === uid;
+        const allB = [
+          "starter",
+          "finisher",
+          "top_contributor",
+          "collaborator",
+          "rescuer",
+        ];
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="card-base p-6 sm:p-8 mb-8 slide-up"><div class="flex flex-col sm:flex-row items-start gap-6"><img src="' +
+          avUrl(u, 200) +
+          '" class="w-24 h-24 rounded-2xl object-cover flex-shrink-0" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+          u.id +
+          '/200/200.jpg\'"><div class="flex-1 min-w-0"><div class="flex items-center gap-3 flex-wrap"><h1 class="font-display text-2xl sm:text-3xl font-bold text-fg">' +
+          esc(u.username) +
+          "</h1>" +
+          (own
+            ? '<a href="#/edit-profile" class="text-xs text-accent hover:text-accentHover"><i class="fas fa-pen mr-1"></i>Edit</a>'
+            : "") +
+          '</div><p class="text-fgMuted mt-2 leading-relaxed">' +
+          esc(u.bio || "No bio yet.") +
+          '</p><div class="flex flex-wrap gap-2 mt-3">' +
+          (u.skills || [])
+            .map(
+              (s) =>
+                '<span class="text-xs px-2.5 py-1 rounded-lg bg-accentDim text-accent font-medium">' +
+                esc(s) +
+                "</span>",
+            )
+            .join("") +
+          '</div><div class="text-xs text-fgDim mt-3"><i class="fas fa-calendar-alt mr-1"></i>Joined ' +
+          timeAgo(u.createdAt) +
+          '</div></div></div><div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mt-8"><div class="stat-card text-center"><div class="font-display text-2xl font-bold text-accent">' +
+          (u.reputation || 0) +
+          '</div><div class="text-xs text-fgMuted mt-1">Reputation</div></div><div class="stat-card text-center"><div class="font-display text-2xl font-bold text-teal">' +
+          up.length +
+          '</div><div class="text-xs text-fgMuted mt-1">Created</div></div><div class="stat-card text-center"><div class="font-display text-2xl font-bold text-fg">' +
+          cp.length +
+          '</div><div class="text-xs text-fgMuted mt-1">Joined</div></div><div class="stat-card text-center"><div class="font-display text-2xl font-bold text-success">' +
+          cc +
+          '</div><div class="text-xs text-fgMuted mt-1">Completed</div></div></div></div><div class="card-base p-6 sm:p-8 mb-8 slide-up" style="animation-delay:.1s"><h2 class="font-display font-semibold text-fg mb-5 flex items-center gap-2"><i class="fas fa-award text-accent text-sm"></i>Badges</h2><div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">' +
+          allB
+            .map((b) => {
+              const info = badgeInfo(b),
+                earned = (u.badges || []).includes(b);
+              return (
+                '<div class="flex flex-col items-center gap-2 p-4 rounded-xl ' +
+                (earned
+                  ? "bg-white/[0.03] border border-border/50"
+                  : "opacity-30") +
+                '" title="' +
+                info.l +
+                '"><div class="badge-icon w-12 h-12 rounded-xl text-lg" style="background:' +
+                info.bg +
+                '"><i class="fas ' +
+                info.i +
+                '" style="color:' +
+                info.c +
+                '"></i></div><span class="text-xs font-medium ' +
+                (earned ? "text-fg" : "text-fgDim") +
+                '">' +
+                info.l +
+                "</span></div>"
+              );
+            })
+            .join("") +
+          '</div></div><div class="flex gap-1 border-b border-border mb-6 slide-up" style="animation-delay:.15s"><button onclick="swTab(\'created\',\'' +
+          uid +
+          '\')" class="px-4 py-3 text-sm font-medium border-b-2 tab-active" id="tab-created">Created (' +
+          up.length +
+          ")</button><button onclick=\"swTab('contributed','" +
+          uid +
+          '\')" class="px-4 py-3 text-sm font-medium border-b-2 tab-inactive" id="tab-contributed">Contributed (' +
+          cp.length +
+          ")</button><button onclick=\"swTab('activity','" +
+          uid +
+          '\')" class="px-4 py-3 text-sm font-medium border-b-2 tab-inactive" id="tab-activity">Activity (' +
+          ac.length +
+          ')</button></div><div id="ptc">' +
+          (up.length
+            ? '<div class="grid sm:grid-cols-2 gap-5">' +
+              up.map((p, i) => pCard(p, i)).join("") +
+              "</div>"
+            : '<div class="text-center py-12 text-fgDim"><i class="fas fa-folder-open text-3xl mb-3"></i><p>No projects</p></div>') +
+          "</div></div></main>"
+        );
+      }
+      function swTab(tab, uid) {
+        document.querySelectorAll('[id^="tab-"]').forEach((el) => {
+          el.className = el.className.replace("tab-active", "tab-inactive");
+        });
+        document.getElementById("tab-" + tab).className = document
+          .getElementById("tab-" + tab)
+          .className.replace("tab-inactive", "tab-active");
+        const c = document.getElementById("ptc");
+        if (tab === "created") {
+          const ps = DB.getProjects().filter((p) => p.creatorId === uid);
+          c.innerHTML = ps.length
+            ? '<div class="grid sm:grid-cols-2 gap-5">' +
+              ps.map((p, i) => pCard(p, i)).join("") +
+              "</div>"
+            : '<div class="text-center py-12 text-fgDim"><p>No projects</p></div>';
+        } else if (tab === "contributed") {
+          const ps = DB.getProjects().filter((p) =>
+            p.contributors.includes(uid),
+          );
+          c.innerHTML = ps.length
+            ? '<div class="grid sm:grid-cols-2 gap-5">' +
+              ps.map((p, i) => pCard(p, i)).join("") +
+              "</div>"
+            : '<div class="text-center py-12 text-fgDim"><p>No projects</p></div>';
+        } else {
+          const cs = DB.getContributions()
+            .filter((x) => x.userId === uid)
+            .sort((a, b) => b.ts - a.ts);
+          c.innerHTML = cs.length
+            ? '<div class="space-y-3">' +
+              cs
+                .slice(0, 20)
+                .map((x) => {
+                  const pr = DB.getProject(x.projectId);
+                  return (
+                    '<div class="flex items-start gap-3 p-4 rounded-xl bg-card border border-border"><div class="w-8 h-8 rounded-lg bg-accentDim flex items-center justify-center flex-shrink-0 mt-0.5"><i class="fas fa-code-branch text-accent text-xs"></i></div><div class="flex-1 min-w-0"><p class="text-sm text-fg">' +
+                    esc(x.action) +
+                    "</p>" +
+                    (pr
+                      ? '<a href="#/project/' +
+                        pr.id +
+                        '" class="text-xs text-accent hover:text-accentHover mt-1 inline-block">' +
+                        esc(pr.title) +
+                        "</a>"
+                      : "") +
+                    '<p class="text-xs text-fgDim mt-1">' +
+                    timeAgo(x.ts) +
+                    "</p></div></div>"
+                  );
+                })
+                .join("") +
+              "</div>"
+            : '<div class="text-center py-12 text-fgDim"><p>No activity</p></div>';
+        }
+      }
+
+      /* ===== EDIT PROFILE ===== */
+      function pgEditProfile() {
+        if (!CU)
+          return (
+            nav() +
+            '<main class="relative z-10 pt-24 text-center"><p class="text-fgMuted">Log in</p></main>'
+          );
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16"><div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8 slide-up"><h1 class="font-display text-3xl font-bold text-fg">Edit Profile</h1></div><form onsubmit="handleEditProf(event)" class="space-y-5 slide-up" style="animation-delay:.1s"><div><label class="block text-sm font-medium text-fg mb-2">Username</label><input type="text" id="eu" value="' +
+          esc(CU.username) +
+          '" required maxlength="30" class="w-full px-4 py-3 rounded-xl text-sm"></div><div><label class="block text-sm font-medium text-fg mb-2">Bio</label><textarea id="eb" rows="3" maxlength="300" class="w-full px-4 py-3 rounded-xl text-sm resize-none">' +
+          esc(CU.bio || "") +
+          '</textarea></div><div><label class="block text-sm font-medium text-fg mb-2">Skills</label><input type="text" id="es" value="' +
+          (CU.skills || []).join(", ") +
+          '" class="w-full px-4 py-3 rounded-xl text-sm"></div><div class="flex gap-3 pt-2"><button type="submit" class="btn-primary flex-1 py-3.5 rounded-xl text-sm"><i class="fas fa-save mr-2"></i>Save</button><a href="#/profile/' +
+          CU.id +
+          '" class="btn-secondary px-6 py-3.5 rounded-xl text-sm">Cancel</a></div></form></div></main>'
+        );
+      }
+      function handleEditProf(e) {
+        e.preventDefault();
+        const un = document.getElementById("eu").value.trim(),
+          bio = document.getElementById("eb").value.trim(),
+          skills = document
+            .getElementById("es")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter(Boolean);
+        if (!un) {
+          showToast("Username required", "error");
+          return;
+        }
+        const ex = DB.getUserByUsername(un);
+        if (ex && ex.id !== CU.id) {
+          showToast("Username taken", "error");
+          return;
+        }
+        DB.updateUser(CU.id, { username: un, bio, skills });
+        refreshUser();
+        showToast("Profile updated!", "success");
+        R.nav("/profile/" + CU.id);
+        renderApp();
+      }
+
+      /* ===== LEADERBOARD ===== */
+      function pgLeaderboard() {
+        const us = DB.getUsers().sort((a, b) => b.reputation - a.reputation);
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16"><div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8"><div class="text-center mb-12 slide-up"><h1 class="font-display text-3xl sm:text-4xl font-bold text-fg">Leaderboard</h1><p class="text-fgMuted mt-2">Top contributors</p></div>' +
+          (us.length >= 3
+            ? '<div class="flex items-end justify-center gap-4 sm:gap-6 mb-12 slide-up" style="animation-delay:.1s"><div class="flex flex-col items-center w-32 sm:w-40"><a href="#/profile/' +
+              us[1].id +
+              '" class="mb-3"><img src="' +
+              avUrl(us[1], 120) +
+              '" class="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl object-cover border-2 border-border" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+              us[1].id +
+              '/120/120.jpg\'"></a><div class="w-full rounded-t-xl bg-gradient-to-t from-gray-700/30 to-gray-600/10 border border-border border-b-0 pt-6 pb-4 px-3 text-center" style="height:100px"><div class="w-7 h-7 rounded-full bg-gray-400 text-bg flex items-center justify-center font-bold text-xs mx-auto mb-1">2</div><a href="#/profile/' +
+              us[1].id +
+              '" class="text-sm font-semibold text-fg hover:text-accent block truncate">' +
+              esc(us[1].username) +
+              '</a><div class="text-xs text-fgMuted mt-0.5">' +
+              us[1].reputation +
+              ' pts</div></div></div><div class="flex flex-col items-center w-36 sm:w-44"><div class="relative mb-3"><img src="' +
+              avUrl(us[0], 120) +
+              '" class="w-20 sm:w-24 h-20 sm:h-24 rounded-2xl object-cover border-2 border-accent glow-accent" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+              us[0].id +
+              '/120/120.jpg\'"><div class="absolute -top-2 -right-2 w-6 h-6 bg-accent rounded-full flex items-center justify-center"><i class="fas fa-crown text-bg text-[9px]"></i></div></div><div class="w-full rounded-t-xl bg-gradient-to-t from-accent/10 to-accent/5 border border-accent/20 border-b-0 pt-6 pb-4 px-3 text-center" style="height:130px"><div class="w-8 h-8 rounded-full bg-accent text-bg flex items-center justify-center font-bold text-sm mx-auto mb-1">1</div><a href="#/profile/' +
+              us[0].id +
+              '" class="text-base font-semibold text-fg hover:text-accent block truncate">' +
+              esc(us[0].username) +
+              '</a><div class="text-sm text-accent font-semibold mt-0.5">' +
+              us[0].reputation +
+              ' pts</div></div></div><div class="flex flex-col items-center w-32 sm:w-40"><a href="#/profile/' +
+              us[2].id +
+              '" class="mb-3"><img src="' +
+              avUrl(us[2], 120) +
+              '" class="w-16 sm:w-20 h-16 sm:h-20 rounded-2xl object-cover border-2 border-border" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+              us[2].id +
+              '/120/120.jpg\'"></a><div class="w-full rounded-t-xl bg-gradient-to-t from-amber-900/10 to-amber-800/5 border border-border border-b-0 pt-6 pb-4 px-3 text-center" style="height:80px"><div class="w-7 h-7 rounded-full bg-amber-700 text-amber-100 flex items-center justify-center font-bold text-xs mx-auto mb-1">3</div><a href="#/profile/' +
+              us[2].id +
+              '" class="text-sm font-semibold text-fg hover:text-accent block truncate">' +
+              esc(us[2].username) +
+              '</a><div class="text-xs text-fgMuted mt-0.5">' +
+              us[2].reputation +
+              " pts</div></div></div></div>"
+            : "") +
+          '<div class="card-base overflow-hidden slide-up" style="animation-delay:.2s">' +
+          us
+            .slice(3)
+            .map(
+              (u, i) =>
+                '<a href="#/profile/' +
+                u.id +
+                '" class="flex items-center gap-4 px-6 py-4 hover:bg-white/[0.02] ' +
+                (i > 0 ? "border-t border-border/50" : "") +
+                ' group"><span class="text-sm font-mono text-fgDim w-8 text-center">' +
+                (i + 4) +
+                '</span><img src="' +
+                avUrl(u, 64) +
+                '" class="w-10 h-10 rounded-xl object-cover" alt="" onerror="this.src=\'https://picsum.photos/seed/' +
+                u.id +
+                '/64/64.jpg\'"><div class="flex-1 min-w-0"><div class="text-sm font-semibold text-fg group-hover:text-accent">' +
+                esc(u.username) +
+                '</div><div class="text-xs text-fgDim">' +
+                (u.skills || []).slice(0, 3).join(", ") +
+                '</div></div><div class="flex items-center gap-2">' +
+                u.badges
+                  .slice(0, 3)
+                  .map(
+                    (b) =>
+                      '<div class="badge-icon w-6 h-6 rounded-md" style="background:' +
+                      badgeInfo(b).bg +
+                      '"><i class="fas ' +
+                      badgeInfo(b).i +
+                      '" style="color:' +
+                      badgeInfo(b).c +
+                      ';font-size:8px"></i></div>',
+                  )
+                  .join("") +
+                '</div><div class="text-right"><div class="text-sm font-semibold text-fg font-display">' +
+                u.reputation +
+                '</div><div class="text-xs text-fgDim">pts</div></div></a>',
+            )
+            .join("") +
+          (us.length <= 3
+            ? '<div class="px-6 py-8 text-center text-fgDim text-sm">Not enough users yet</div>'
+            : "") +
+          "</div></div></main>"
+        );
+      }
+
+      /* ===== MY PROJECTS ===== */
+      function pgMyProjects() {
+        if (!CU)
+          return (
+            nav() +
+            '<main class="relative z-10 pt-24 text-center"><p class="text-fgMuted">Log in</p></main>'
+          );
+        const cr = DB.getProjects().filter((p) => p.creatorId === CU.id),
+          cb = DB.getProjects().filter((p) => p.contributors.includes(CU.id)),
+          pr = DB.getRequestsByUser(CU.id).filter(
+            (r) => r.status === "pending",
+          );
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16"><div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8"><div class="mb-8 slide-up"><h1 class="font-display text-3xl font-bold text-fg">My Projects</h1></div>' +
+          (pr.length
+            ? '<div class="card-base p-5 mb-8 slide-up" style="animation-delay:.05s"><h2 class="text-sm font-semibold text-fg mb-3 flex items-center gap-2"><i class="fas fa-clock text-accent text-xs"></i>Pending (' +
+              pr.length +
+              ')</h2><div class="space-y-2">' +
+              pr
+                .map((r) => {
+                  const p = DB.getProject(r.projectId);
+                  return (
+                    '<div class="flex items-center gap-3 p-3 rounded-lg bg-white/[0.02]"><div class="w-8 h-8 rounded-lg bg-accentDim flex items-center justify-center flex-shrink-0"><i class="fas ' +
+                    catIcon(p?.category || "") +
+                    ' text-accent text-xs"></i></div><div class="flex-1 min-w-0"><a href="#/project/' +
+                    r.projectId +
+                    '" class="text-sm font-medium text-fg hover:text-accent">' +
+                    esc(p?.title || "?") +
+                    '</a><p class="text-xs text-fgDim">' +
+                    timeAgo(r.createdAt) +
+                    '</p></div><span class="text-xs px-2.5 py-1 rounded-full bg-accentDim text-accent">Pending</span></div>'
+                  );
+                })
+                .join("") +
+              "</div></div>"
+            : "") +
+          '<div class="mb-8"><div class="flex items-center justify-between mb-4 slide-up" style="animation-delay:.1s"><h2 class="font-display font-semibold text-lg text-fg">Created (' +
+          cr.length +
+          ')</h2><a href="#/create" class="text-accent hover:text-accentHover text-sm font-medium"><i class="fas fa-plus mr-1"></i>New</a></div>' +
+          (cr.length
+            ? '<div class="grid sm:grid-cols-2 gap-5">' +
+              cr.map((p, i) => pCard(p, i)).join("") +
+              "</div>"
+            : '<div class="card-base p-12 text-center slide-up"><i class="fas fa-folder-plus text-3xl text-fgDim mb-3"></i><p class="text-fgMuted">No projects yet</p><a href="#/create" class="btn-primary inline-block px-6 py-2.5 rounded-xl text-sm mt-4">Create</a></div>') +
+          '</div><div><h2 class="font-display font-semibold text-lg text-fg mb-4 slide-up" style="animation-delay:.2s">Contributing (' +
+          cb.length +
+          ")</h2>" +
+          (cb.length
+            ? '<div class="grid sm:grid-cols-2 gap-5">' +
+              cb.map((p, i) => pCard(p, i)).join("") +
+              "</div>"
+            : '<div class="card-base p-12 text-center slide-up"><i class="fas fa-handshake text-3xl text-fgDim mb-3"></i><p class="text-fgMuted">Not contributing yet</p><a href="#/explore" class="btn-secondary inline-block px-6 py-2.5 rounded-xl text-sm mt-4">Explore</a></div>') +
+          "</div></div></main>"
+        );
+      }
+
+      /* ===== AUTH ===== */
+      function pgLogin() {
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16 min-h-screen flex items-center"><div class="max-w-md mx-auto px-4 w-full slide-up"><div class="card-base p-8"><div class="text-center mb-8"><div class="w-14 h-14 rounded-2xl bg-accentDim flex items-center justify-center mx-auto mb-4"><i class="fas fa-sign-in-alt text-accent text-xl"></i></div><h1 class="font-display text-2xl font-bold text-fg">Welcome back</h1><p class="text-fgMuted mt-1 text-sm">Log in to your account</p></div><form onsubmit="doLogin(event)" class="space-y-4"><div><label class="block text-sm font-medium text-fg mb-2">Email</label><input type="email" id="le" required class="w-full px-4 py-3 rounded-xl text-sm" placeholder="you@example.com"></div><div><label class="block text-sm font-medium text-fg mb-2">Password</label><input type="password" id="lp" required class="w-full px-4 py-3 rounded-xl text-sm"></div><div id="ler" class="text-danger text-sm hidden"></div><button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm">Log in</button></form><p class="text-center text-sm text-fgMuted mt-6">No account? <a href="#/register" class="text-accent hover:text-accentHover font-medium">Sign up</a></p><div class="mt-6 pt-6 border-t border-border"><p class="text-xs text-fgDim text-center mb-3">Demo (password: pass123)</p><div class="flex flex-wrap gap-2 justify-center">' +
+          ["nova_dev", "pixel_craft", "rust_ninja"]
+            .map(
+              (u) =>
+                "<button onclick=\"qLogin('" +
+                u +
+                '\')" class="text-xs px-3 py-1.5 rounded-lg bg-white/5 text-fgMuted hover:text-accent hover:bg-accentDim">' +
+                u +
+                "</button>",
+            )
+            .join("") +
+          "</div></div></div></div></main>"
+        );
+      }
+      function doLogin(e) {
+        e.preventDefault();
+        const em = document.getElementById("le").value.trim(),
+          pw = document.getElementById("lp").value,
+          u = DB.getUserByEmail(em);
+        if (!u || u.password !== pw) {
+          const er = document.getElementById("ler");
+          er.textContent = "Invalid email or password";
+          er.classList.remove("hidden");
+          return;
+        }
+        DB.setSession(u.id);
+        refreshUser();
+        showToast("Welcome back, " + u.username + "!", "success");
+        R.nav("/");
+        renderApp();
+      }
+      function qLogin(un) {
+        const u = DB.getUserByUsername(un);
+        if (u) {
+          DB.setSession(u.id);
+          refreshUser();
+          showToast("Logged in as " + u.username, "success");
+          R.nav("/");
+          renderApp();
+        }
+      }
+      function pgRegister() {
+        return (
+          nav() +
+          '<main class="relative z-10 pt-24 pb-16 min-h-screen flex items-center"><div class="max-w-md mx-auto px-4 w-full slide-up"><div class="card-base p-8"><div class="text-center mb-8"><div class="w-14 h-14 rounded-2xl bg-tealDim flex items-center justify-center mx-auto mb-4"><i class="fas fa-user-plus text-teal text-xl"></i></div><h1 class="font-display text-2xl font-bold text-fg">Create account</h1></div><form onsubmit="doRegister(event)" class="space-y-4"><div><label class="block text-sm font-medium text-fg mb-2">Username</label><input type="text" id="ru" required maxlength="30" class="w-full px-4 py-3 rounded-xl text-sm"></div><div><label class="block text-sm font-medium text-fg mb-2">Email</label><input type="email" id="re" required class="w-full px-4 py-3 rounded-xl text-sm"></div><div><label class="block text-sm font-medium text-fg mb-2">Password</label><input type="password" id="rp" required minlength="6" class="w-full px-4 py-3 rounded-xl text-sm"></div><div><label class="block text-sm font-medium text-fg mb-2">Bio <span class="text-fgDim font-normal">(optional)</span></label><textarea id="rb" rows="2" maxlength="300" class="w-full px-4 py-3 rounded-xl text-sm resize-none"></textarea></div><div><label class="block text-sm font-medium text-fg mb-2">Skills <span class="text-fgDim font-normal">(optional)</span></label><input type="text" id="rs" class="w-full px-4 py-3 rounded-xl text-sm"></div><div id="rer" class="text-danger text-sm hidden"></div><button type="submit" class="btn-primary w-full py-3.5 rounded-xl text-sm">Create account</button></form><p class="text-center text-sm text-fgMuted mt-6">Have an account? <a href="#/login" class="text-accent hover:text-accentHover font-medium">Log in</a></p></div></div></main>'
+        );
+      }
+      function doRegister(e) {
+        e.preventDefault();
+        const un = document.getElementById("ru").value.trim(),
+          em = document.getElementById("re").value.trim(),
+          pw = document.getElementById("rp").value,
+          bio = document.getElementById("rb").value.trim(),
+          skills = document
+            .getElementById("rs")
+            .value.split(",")
+            .map((s) => s.trim())
+            .filter(Boolean),
+          er = document.getElementById("rer");
+        if (DB.getUserByUsername(un)) {
+          er.textContent = "Username taken";
+          er.classList.remove("hidden");
+          return;
+        }
+        if (DB.getUserByEmail(em)) {
+          er.textContent = "Email registered";
+          er.classList.remove("hidden");
+          return;
+        }
+        const u = DB.addUser({
+          id: DB._id(),
+          username: un,
+          email: em,
+          password: pw,
+          bio,
+          skills,
+          reputation: 0,
+          badges: [],
+          avatar: "https://picsum.photos/seed/" + DB._id() + "/200/200.jpg",
+          createdAt: Date.now(),
+        });
+        DB.setSession(u.id);
+        refreshUser();
+        showToast("Welcome!", "success");
+        R.nav("/");
+        renderApp();
+      }
+      function logout() {
+        DB.clearSession();
+        CU = null;
+        showToast("Logged out", "info");
+        R.nav("/");
+        renderApp();
+      }
+
+      /* ===== MAIN ROUTER ===== */
+      function renderApp() {
+        refreshUser();
+        R.resolve();
+        let h = "";
+        switch (R.cur) {
+          case "/":
+            h = pgLanding();
+            break;
+          case "/login":
+            h = pgLogin();
+            break;
+          case "/register":
+            h = pgRegister();
+            break;
+          case "/explore":
+          case "/projects":
+            h = pgExplore();
+            break;
+          case "/project/:id":
+            h = pgProject(R.p.id);
+            break;
+          case "/create":
+            h = CU ? pgCreate() : pgLogin();
+            break;
+          case "/edit/:id":
+            h = pgCreate(R.p.id);
+            break;
+          case "/profile/:id":
+            h = pgProfile(R.p.id);
+            break;
+          case "/edit-profile":
+            h = pgEditProfile();
+            break;
+          case "/leaderboard":
+            h = pgLeaderboard();
+            break;
+          case "/my-projects":
+            h = pgMyProjects();
+            break;
+          case "/messages":
+            h = pgMessages(null);
+            break;
+          case "/messages/:id":
+            h = pgMessages(R.p.id);
+            break;
+          case "/message/:pid/:uid":
+            if (CU) {
+              startConvo(R.p.pid, R.p.uid);
+              return;
+            } else {
+              R.nav("/login");
+              h = pgLogin();
+            }
+            break;
+          default:
+            h =
+              nav() +
+              '<main class="relative z-10 pt-24 pb-16 text-center"><div class="max-w-md mx-auto px-4 py-20"><div class="w-16 h-16 rounded-2xl bg-accentDim flex items-center justify-center mx-auto mb-4"><i class="fas fa-compass text-accent text-2xl"></i></div><h1 class="font-display text-2xl font-bold text-fg mb-2">Not found</h1><a href="#/" class="btn-primary inline-block px-6 py-3 rounded-xl text-sm mt-4">Go Home</a></div></main>';
+        }
+        render(h);
+        if (R.cur === "/explore" || R.cur === "/projects")
+          setTimeout(filterP, 50);
+        if (R.cur === "/messages/:id") setTimeout(() => openConvo(R.p.id), 60);
+      }
+
+      seedData();
+      window.addEventListener("hashchange", renderApp);
+      renderApp();
+    </script>
+  </body>
+</html>
